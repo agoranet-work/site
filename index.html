@@ -109,6 +109,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 48px;font-size:14px;color
 <section id="news">
   <h2>News</h2>
   <ul class="news">
+    <li><b>10 Dec 2026.</b> Claim A-005 added: 100,000,000 generated cases decided identically by the Python and Rust kernels of the Gravit Verifier, 300,000,000 in total. Author only so far; a part of a later run will be repeated by someone outside the team.</li>
     <li><b>10 Dec 2026.</b> Two findings by outside reviewers added under Corrections (25 and 30 October). Links point to the repositories' current home, gon-foundation; the old addresses still redirect.</li>
     <li><b>21 Oct 2026.</b> First independent receipt on this square: Iman Schrock (EMILIA Protocol) reproduced claim A-004.</li>
     <li><b>13 Oct 2026.</b> Agora relaunched as a public square for checking claims, with claims A-001 to A-003 by their first author.</li>
@@ -227,6 +228,24 @@ make eval</pre>
     <div class="tablewrap"><table>
       <tr><th>Date</th><th>Checker</th><th>Environment</th><th>Result</th></tr>
       <tr><td>13 Oct 2026</td><td>Iman Schrock, EMILIA Protocol (external reviewer)</td><td>verifier v0.6.0 and the updated SAFR adapter, Python and Rust: 47 of 47 vectors; true permits Auto-Execute, false and null escalate</td><td><span class="tag t-ok">REPRODUCED</span></td></tr>
+    </table></div>
+  </div>
+
+  <div class="case">
+    <div class="case-head"><div><span class="case-id">A-005</span> · Author: Gravit Open Network Foundation · 10 Dec 2026</div><span class="tag t-plain">AUTHOR ONLY</span></div>
+    <p class="claim">On 100,000,000 generated cases (seeds 30001 to 40000, 10,000 cases each), the Python reference kernel and the Rust port of the Gravit Verifier produce identical DecisionRecords, decision identifier included. Together with the runs of 6 to 7 and 9 to 10 November 2026, 300,000,000 cases have been decided identically.</p>
+    <dl>
+      <dt>Code</dt><dd><a href="https://github.com/gon-foundation/verifier">verifier</a> at commit <code>f820543</code> (after v0.9.0), <code>tools/difftest_runner.py</code></dd>
+      <dt>Command</dt><dd><code>pip install -e . &amp;&amp; (cd rust &amp;&amp; cargo build --release --example replay) &amp;&amp; python tools/difftest_runner.py . 39001 39010 2 /tmp/ten-seeds.jsonl</code>; any seeds from 30001 to 40000</dd>
+      <dt>Expected output</dt><dd>for each seed, the same counts, <code>by_class</code> and <code>weights</code> as its line in <code>seeds.jsonl.gz</code>; timings differ</dd>
+      <dt>Report</dt><dd><a href="https://github.com/gon-foundation/verifier/tree/main/reports/difftest-ext-2026-12-10">reports/difftest-ext-2026-12-10</a></dd>
+      <dt>Scope</dt><dd>Agreement shows that the two implementations behave alike, also on malformed and adversarial input. It does not show that the behaviour is what the drafts intend. Both implementations come from the same team.</dd>
+      <dt>Independent receipts</dt><dd>none yet</dd>
+    </dl>
+    <h3>Receipts</h3>
+    <div class="tablewrap"><table>
+      <tr><th>Date</th><th>Checker</th><th>Environment</th><th>Result</th></tr>
+      <tr><td>10 Dec 2026</td><td>author</td><td>Debian 12 server and Apple M1, 10,000 seeds, no failed seed</td><td><span class="tag t-ok">REPRODUCED</span></td></tr>
     </table></div>
   </div>
 
