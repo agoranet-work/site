@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Agora — a public square for checking claims</title>
+<title>Agora: a public square for checking claims</title>
 <meta name="description" content="Agora is a public square where published claims come with their data and one command, and anyone can check them without asking or trusting the author.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke-width='5' stroke-linecap='round'%3E%3Cpath d='M24 5a19 19 0 0 1 16.5 9.5' stroke='%2300b8a9'/%3E%3Cpath d='M42.9 20.6a19 19 0 0 1-6.5 17.3' stroke='%230a0a0a'/%3E%3Cpath d='M30.6 41.8a19 19 0 0 1-17.8-1.9' stroke='%230a0a0a'/%3E%3Cpath d='M8.2 34.6a19 19 0 0 1-2.9-17.6' stroke='%230a0a0a'/%3E%3Cpath d='M9.5 11.3A19 19 0 0 1 17.6 6.1' stroke='%230a0a0a'/%3E%3C/g%3E%3Ccircle cx='24' cy='24' r='5' fill='%23ff4d5e'/%3E%3C/svg%3E">
 <style>
@@ -73,13 +73,14 @@ th{font-weight:600;color:var(--muted);font-size:13px}
 .tablewrap{overflow-x:auto}
 .correction{border-left:5px solid var(--coral);background:#fff5f6;padding:14px 18px;border-radius:10px;margin:14px 0}
 footer{border-top:1px solid var(--line);padding:28px 0 48px;font-size:14px;color:var(--muted)}
+.news{list-style:none;padding:0;margin:0}.news li{padding:10px 0;border-bottom:1px solid #e5e5e5}
 </style>
 </head>
 <body>
 
 <header class="top"><div class="wrap">
   <a class="brand" href="#"><svg width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke-width="5" stroke-linecap="round"><path d="M24 5a19 19 0 0 1 16.5 9.5" stroke="#00b8a9"/><path d="M42.9 20.6a19 19 0 0 1-6.5 17.3" stroke="#0a0a0a"/><path d="M30.6 41.8a19 19 0 0 1-17.8-1.9" stroke="#0a0a0a"/><path d="M8.2 34.6a19 19 0 0 1-2.9-17.6" stroke="#0a0a0a"/><path d="M9.5 11.3A19 19 0 0 1 17.6 6.1" stroke="#0a0a0a"/></g><circle cx="24" cy="24" r="5" fill="#ff4d5e"/></svg>Agora</a>
-  <nav><a href="#how">How it works</a><a href="#claims">Claims</a><a href="#corrections">Corrections</a><a href="#funding">Funding</a><a href="#status">Status</a><a href="/declaration/">Declaration</a></nav>
+  <nav><a href="#news">News</a><a href="#how">How it works</a><a href="#claims">Claims</a><a href="#corrections">Corrections</a><a href="#funding">Funding</a><a href="#status">Status</a><a href="/declaration/">Declaration</a></nav>
 </div></header>
 
 <main class="wrap">
@@ -104,6 +105,15 @@ footer{border-top:1px solid var(--line);padding:28px 0 48px;font-size:14px;color
     Dr. Alex Konviser, who also founded the Gravit Open Network Foundation. It is therefore <b>not yet independent</b>.
     The first claims below are that foundation's own: whoever starts the square is the first to be checked on it.
     <a href="#status">What independence will require.</a></div>
+
+<section id="news">
+  <h2>News</h2>
+  <ul class="news">
+    <li><b>10 Dec 2026.</b> Two findings by outside reviewers added under Corrections (25 and 30 October). Links point to the repositories' current home, gon-foundation; the old addresses still redirect.</li>
+    <li><b>21 Oct 2026.</b> First independent receipt on this square: Iman Schrock (EMILIA Protocol) reproduced claim A-004.</li>
+    <li><b>13 Oct 2026.</b> Agora relaunched as a public square for checking claims, with claims A-001 to A-003 by their first author.</li>
+  </ul>
+</section>
 
 <section id="how">
   <h2>How it works</h2>
@@ -148,7 +158,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 48px;font-size:14px;color
 <section id="claims">
   <h2>Claims</h2>
   <p class="muted">All three claims are recomputed by the same command from a clean copy of a public repository:</p>
-<pre>git clone https://github.com/gravit-open-network-foundation/gravit-eval-pack
+<pre>git clone https://github.com/gon-foundation/gravit-eval-pack
 cd gravit-eval-pack
 make eval</pre>
 
@@ -156,15 +166,15 @@ make eval</pre>
     <div class="case-head"><div><span class="case-id">A-001</span> · Author: Gravit Open Network Foundation · 13 Oct 2026</div><span class="tag t-plain">AUTHOR ONLY</span></div>
     <p class="claim">The Gravit Verifier v0.5.0 decides all 40 published test vectors exactly as recorded, byte for byte, including each decision identifier.</p>
     <dl>
-      <dt>Code</dt><dd><a href="https://github.com/gravit-open-network-foundation/verifier">verifier</a>, tag v0.5.0, run by <a href="https://github.com/gravit-open-network-foundation/gravit-eval-pack">gravit-eval-pack</a> at commit <code>25f3f79</code> (run <code>git checkout 25f3f79</code> before <code>make eval</code>; later commits of the pack test v0.6.0)</dd>
+      <dt>Code</dt><dd><a href="https://github.com/gon-foundation/verifier">verifier</a>, tag v0.5.0, run by <a href="https://github.com/gon-foundation/gravit-eval-pack">gravit-eval-pack</a> at commit <code>25f3f79</code> (run <code>git checkout 25f3f79</code> before <code>make eval</code>; later commits of the pack test v0.6.0)</dd>
       <dt>Expected output</dt><dd>section 1 of the report, ending in <code>ALL REPRODUCED</code></dd>
-      <dt>Limits</dt><dd>Reproducing the vectors shows that the code does what the vectors record, not that the vectors cover everything. v0.5.0 had a defect the vectors did not test; see Corrections, 13 Oct 2026 — verifier.</dd>
+      <dt>Limits</dt><dd>Reproducing the vectors shows that the code does what the vectors record, not that the vectors cover everything. v0.5.0 had a defect the vectors did not test; see Corrections, 13 Oct 2026, verifier.</dd>
       <dt>Independent receipts</dt><dd>none yet</dd>
     </dl>
     <h3>Receipts</h3>
     <div class="tablewrap"><table>
       <tr><th>Date</th><th>Checker</th><th>Environment</th><th>Result</th></tr>
-      <tr><td>13 Oct 2026</td><td>author</td><td>clean clone, macOS, system Python 3.9.6</td><td><span class="tag t-bad">NOT REPRODUCED</span><br><span class="muted">Installation failed: the pack needs Python ≥ 3.10 but did not say so, and left a broken environment behind. Fixed on 13 Oct 2026 in <a href="https://github.com/gravit-open-network-foundation/gravit-eval-pack/pull/2">eval-pack #2</a>: the pack now picks Python ≥ 3.10 itself or stops with a clear message.</span></td></tr>
+      <tr><td>13 Oct 2026</td><td>author</td><td>clean clone, macOS, system Python 3.9.6</td><td><span class="tag t-bad">NOT REPRODUCED</span><br><span class="muted">Installation failed: the pack needs Python ≥ 3.10 but did not say so, and left a broken environment behind. Fixed on 13 Oct 2026 in <a href="https://github.com/gon-foundation/gravit-eval-pack/pull/2">eval-pack #2</a>: the pack now picks Python ≥ 3.10 itself or stops with a clear message.</span></td></tr>
       <tr><td>13 Oct 2026</td><td>author</td><td>same machine, Python 3.12</td><td><span class="tag t-ok">REPRODUCED</span></td></tr>
     </table></div>
   </div>
@@ -173,7 +183,7 @@ make eval</pre>
     <div class="case-head"><div><span class="case-id">A-002</span> · Author: Gravit Open Network Foundation · 13 Oct 2026</div><span class="tag t-plain">AUTHOR ONLY</span></div>
     <p class="claim">In a simulation with 100 honest and 1000 Sybil nodes over 30 rounds, the consensus engine ends with confidence 0.9874 in the true claim and 0.0126 in the false one.</p>
     <dl>
-      <dt>Code</dt><dd><a href="https://github.com/gravit-open-network-foundation/gravit-grover">gravit-grover</a> at commit 4ad9e5c</dd>
+      <dt>Code</dt><dd><a href="https://github.com/gon-foundation/gravit-grover">gravit-grover</a> at commit 4ad9e5c</dd>
       <dt>Expected output</dt><dd>section 3 of the report</dd>
       <dt>Limits</dt><dd>A simulation of the model, not a measurement of a deployed network.</dd>
       <dt>Independent receipts</dt><dd>none yet</dd>
@@ -189,7 +199,7 @@ make eval</pre>
     <div class="case-head"><div><span class="case-id">A-003</span> · Author: Gravit Open Network Foundation · 13 Oct 2026</div><span class="tag t-plain">AUTHOR ONLY</span></div>
     <p class="claim">On a 3000-claim trace, a decision threshold of θ = 0.73 gives a true positive rate of 91.7 % (1376/1500) and a false positive rate of 7.3 % (110/1500), and the rates are the same for every θ from 0.11 to 0.78.</p>
     <dl>
-      <dt>Code</dt><dd><a href="https://github.com/gravit-open-network-foundation/gravit-grover">gravit-grover</a> at commit 4ad9e5c, seed 20261011</dd>
+      <dt>Code</dt><dd><a href="https://github.com/gon-foundation/gravit-grover">gravit-grover</a> at commit 4ad9e5c, seed 20261011</dd>
       <dt>Fingerprint</dt><dd><code>sha256:370326aa26d4cf7e5c87fa66e9809e6eeb451a29697ee7c9117b60d5599ac25d</code> (Merkle root of the trace)</dd>
       <dt>Published in</dt><dd><a href="https://datatracker.ietf.org/doc/draft-gravit-gevp/08/">Internet-Draft draft-gravit-gevp-08</a>, section 9</dd>
       <dt>Independent receipts</dt><dd>none yet</dd>
@@ -208,7 +218,7 @@ make eval</pre>
     <div class="case-head"><div><span class="case-id">A-004</span> · Author: Gravit Open Network Foundation · 13 Oct 2026</div><span class="tag t-ok">INDEPENDENTLY REPRODUCED (1)</span></div>
     <p class="claim">From release v0.6.0, the Gravit Verifier applies the signed result of an evidence record: an admissible record signed false blocks a Verified Fact, and a record signed null is not counted as support.</p>
     <dl>
-      <dt>Code</dt><dd><a href="https://github.com/gravit-open-network-foundation/verifier/releases/tag/v0.6.0">verifier v0.6.0</a>, rule CANON-RES-012, seven new test vectors</dd>
+      <dt>Code</dt><dd><a href="https://github.com/gon-foundation/verifier/releases/tag/v0.6.0">verifier v0.6.0</a>, rule CANON-RES-012, seven new test vectors</dd>
       <dt>Finding</dt><dd>12 Oct 2026: Iman Schrock, EMILIA Protocol, reported with a reproduction that release v0.5.0 ignored the signed result. In the SAFR v1.1 reference adapter, records signed true, false or null all produced a Verified Fact with identical decision IDs, and the repeat submission was disposed as Auto-Execute. Public demo keys; no payment was executed.</dd>
       <dt>Fix</dt><dd>13 Oct 2026: verifier v0.6.0</dd>
       <dt>Scope</dt><dd>This entry covers this one finding and its fix. It is not a review of the Gravit Verifier as a whole.</dd>
@@ -229,14 +239,21 @@ make eval</pre>
 <section id="corrections">
   <h2>Corrections</h2>
   <p class="muted">Errors are corrected by adding to the record, never by erasing it.</p>
-  <div class="correction"><b>13 Oct 2026 — Gravit Verifier.</b> An external reviewer showed, with a reproduction, that
+  <div class="correction"><b>30 Oct 2026: Gravit Verifier.</b> James He showed, with a reproduction against the reference verifier and a formal proof,
+    that self-reported provenance lets a relayed copy count as a second root. The protocol cannot detect this; the limit stays visible in two test vectors
+    and in the security considerations of the draft.
+    <a href="https://github.com/gon-foundation/verifier/blob/main/CONFORMANCE.md">Details</a>.</div>
+  <div class="correction"><b>25 Oct 2026: Gravit Verifier.</b> An external review of release v0.6.0 by Konrad Gruszka, replayed in Python and Rust,
+    reported four points. The author confirmed all four and fixed them in v0.7.0.
+    <a href="https://github.com/gon-foundation/verifier/blob/main/CHANGELOG.md">Changelog</a>.</div>
+  <div class="correction"><b>13 Oct 2026: Gravit Verifier.</b> An external reviewer showed, with a reproduction, that
     verifier v0.5.0 ignored the signed verdict of an evidence record: a record signed "check failed" or "no verdict"
     counted towards a Verified Fact like "check passed", and in a payment scenario led to automatic execution
     (test keys; no payment was made). The 40 published test vectors did not cover this. Fixed in
-    <a href="https://github.com/gravit-open-network-foundation/verifier/releases/tag/v0.6.0">v0.6.0</a> with 7 new vectors;
-    <a href="https://github.com/gravit-open-network-foundation/verifier/blob/main/docs/signed-result.md">details</a>.
+    <a href="https://github.com/gon-foundation/verifier/releases/tag/v0.6.0">v0.6.0</a> with 7 new vectors;
+    <a href="https://github.com/gon-foundation/verifier/blob/main/docs/signed-result.md">details</a>.
     The first finding on this square by someone other than the author.</div>
-  <div class="correction"><b>13 Oct 2026 — this website.</b> From June to October 2026 this address described
+  <div class="correction"><b>13 Oct 2026: this website.</b> From June to October 2026 this address described
     "The Agora Network" as a validation testbed for a protocol called "ERC-8004-GT", with conformance classes,
     four GitHub repositories and a reference implementation by the Gravit Open Network.
     <ul>
@@ -246,10 +263,10 @@ make eval</pre>
       <li>A site meant to be neutral carried the imagery of one organisation.</li>
     </ul>
     The earlier page remains readable, unchanged: <a href="archive/2026-07-05/index.html">archive/2026-07-05</a>.</div>
-  <div class="correction"><b>11 Oct 2026 — DWF pilot.</b> Documents in a Gravit repository described a joint pilot with DWF
+  <div class="correction"><b>11 Oct 2026: DWF pilot.</b> Documents in a Gravit repository described a joint pilot with DWF
     as live on Solana with $18.4M routed. That was a plan, not a fact.
-    <a href="https://github.com/gravit-open-network-foundation/gravit-dwf-poc/blob/main/CORRECTION.md">Correction</a>.</div>
-  <div class="correction"><b>12 Oct 2026 — threshold calibration.</b> See claim A-003.</div>
+    <a href="https://github.com/gon-foundation/gravit-dwf-poc/blob/main/CORRECTION.md">Correction</a>.</div>
+  <div class="correction"><b>12 Oct 2026: threshold calibration.</b> See claim A-003.</div>
 </section>
 
 <section id="funding">
@@ -280,7 +297,7 @@ make eval</pre>
 </main>
 
 <footer><div class="wrap">
-  Agora · agoranet.work · started 13 October 2026 by Dr. Alex Konviser.
+  Agora · agoranet.work · first published June 2026, relaunched on 13 October 2026 as a public square for checking claims, by Dr. Alex Konviser. Earlier version: <a href="/archive/2026-07-05/">archive of 5 July 2026</a>.
   This page is plain HTML with no tracking and no external resources.
   Source: <a href="https://github.com/agoranet-work/site">agoranet-work/site</a>.
 </div></footer>
