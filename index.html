@@ -165,7 +165,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 48px;font-size:14px;color
 
 <section id="claims">
   <h2>Claims</h2>
-  <p class="muted">All three claims are recomputed by the same command from a clean copy of a public repository:</p>
+  <p class="muted">Claims A-001 to A-003 are recomputed by the same command from a clean copy of a public repository:</p>
 <pre>git clone https://github.com/gon-foundation/gravit-eval-pack
 cd gravit-eval-pack
 make eval</pre>
@@ -229,6 +229,8 @@ make eval</pre>
       <dt>Code</dt><dd><a href="https://github.com/gon-foundation/verifier/releases/tag/v0.6.0">verifier v0.6.0</a>, rule CANON-RES-012, seven new test vectors</dd>
       <dt>Finding</dt><dd>12 Oct 2026: Iman Schrock, EMILIA Protocol, reported with a reproduction that release v0.5.0 ignored the signed result. In the SAFR v1.1 reference adapter, records signed true, false or null all produced a Verified Fact with identical decision IDs, and the repeat submission was disposed as Auto-Execute. Public demo keys; no payment was executed.</dd>
       <dt>Fix</dt><dd>13 Oct 2026: verifier v0.6.0</dd>
+      <dt>Command</dt><dd><code>git clone https://github.com/gon-foundation/verifier &amp;&amp; cd verifier &amp;&amp; git checkout v0.6.0 &amp;&amp; pip install -e . &amp;&amp; python tools/verify_golden.py</code>; the Rust port: <code>cd rust &amp;&amp; cargo test</code></dd>
+      <dt>Expected output</dt><dd><code>47/47 vectors reproduced</code></dd>
       <dt>Scope</dt><dd>This entry covers this one finding and its fix. It is not a review of the Gravit Verifier as a whole.</dd>
     </dl>
     <h3>Receipts</h3>
@@ -319,7 +321,7 @@ make eval</pre>
     <tr><td>Claims from authors other than Gravit, with their consent</td><td><span class="tag t-bad">NO</span> none yet</td></tr>
     <tr><td>At least one independent receipt</td><td><span class="tag t-ok">YES</span> A-004, Iman Schrock (EMILIA Protocol), published 21 Oct 2026; A-005, four receipts of 13 to 15 Dec 2026</td></tr>
     <tr><td>Own public repository for claims and receipts</td><td><span class="tag t-ok">YES</span> <a href="https://github.com/agoranet-work/claims">agoranet-work/claims</a>, administered by an account not connected to Gravit</td></tr>
-    <tr><td>Every claim recomputable by one public command</td><td><span class="tag t-ok">YES</span> all three</td></tr>
+    <tr><td>Every claim recomputable by one public command</td><td><span class="tag t-ok">YES</span> all five: A-001 to A-003 by <code>make eval</code>, A-004 and A-005 by the command in their entry</td></tr>
     <tr><td>Failures and corrections published</td><td><span class="tag t-ok">YES</span> see above</td></tr>
   </table></div>
 </section>
