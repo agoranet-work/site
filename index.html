@@ -6,6 +6,7 @@
 <title>Agora: a public square for checking claims</title>
 <meta name="description" content="Agora is a public square where published claims come with their data and one command, and anyone can check them without asking or trusting the author.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke-width='5' stroke-linecap='round'%3E%3Cpath d='M24 5a19 19 0 0 1 16.5 9.5' stroke='%2300b8a9'/%3E%3Cpath d='M42.9 20.6a19 19 0 0 1-6.5 17.3' stroke='%230a0a0a'/%3E%3Cpath d='M30.6 41.8a19 19 0 0 1-17.8-1.9' stroke='%230a0a0a'/%3E%3Cpath d='M8.2 34.6a19 19 0 0 1-2.9-17.6' stroke='%230a0a0a'/%3E%3Cpath d='M9.5 11.3A19 19 0 0 1 17.6 6.1' stroke='%230a0a0a'/%3E%3C/g%3E%3Ccircle cx='24' cy='24' r='5' fill='%23ff4d5e'/%3E%3C/svg%3E">
+<!-- alt:start --><link rel="alternate" hreflang="en" href="https://agoranet.work/"><link rel="alternate" hreflang="de" href="https://agoranet.work/de/"><link rel="alternate" hreflang="fr" href="https://agoranet.work/fr/"><link rel="alternate" hreflang="it" href="https://agoranet.work/it/"><link rel="alternate" hreflang="es" href="https://agoranet.work/es/"><link rel="alternate" hreflang="pt" href="https://agoranet.work/pt/"><link rel="alternate" hreflang="ru" href="https://agoranet.work/ru/"><link rel="alternate" hreflang="uk" href="https://agoranet.work/uk/"><link rel="alternate" hreflang="be" href="https://agoranet.work/be/"><link rel="alternate" hreflang="pl" href="https://agoranet.work/pl/"><link rel="alternate" hreflang="cs" href="https://agoranet.work/cs/"><link rel="alternate" hreflang="sk" href="https://agoranet.work/sk/"><link rel="alternate" hreflang="sl" href="https://agoranet.work/sl/"><link rel="alternate" hreflang="sr" href="https://agoranet.work/sr/"><link rel="alternate" hreflang="hu" href="https://agoranet.work/hu/"><link rel="alternate" hreflang="lv" href="https://agoranet.work/lv/"><link rel="alternate" hreflang="lt" href="https://agoranet.work/lt/"><link rel="alternate" hreflang="et" href="https://agoranet.work/et/"><link rel="alternate" hreflang="sv" href="https://agoranet.work/sv/"><link rel="alternate" hreflang="no" href="https://agoranet.work/no/"><link rel="alternate" hreflang="ja" href="https://agoranet.work/ja/"><link rel="alternate" hreflang="ko" href="https://agoranet.work/ko/"><link rel="alternate" hreflang="x-default" href="https://agoranet.work/"><!-- alt:end -->
 <style>
 :root{
   --bg:#ffffff; --surface:#ffffff; --soft:#f5f7f7; --ink:#0a0a0a; --muted:#4b5563; --line:#e5e7eb;
@@ -21,9 +22,19 @@ a{color:var(--accent-ink);text-underline-offset:3px}
 header.top{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);z-index:5}
 header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;letter-spacing:-.01em;color:var(--ink);text-decoration:none}
-nav a{color:var(--muted);text-decoration:none;font-size:14.5px;margin-left:22px;font-weight:500}
+nav{display:flex}
+nav a{color:var(--muted);text-decoration:none;font-size:14.5px;margin-left:18px;font-weight:500;white-space:nowrap}
 nav a:hover{color:var(--ink)}
-@media(max-width:700px){nav{display:none}}
+@media(max-width:1000px){nav{display:none}}
+details.lang{position:relative;margin-left:22px;font-size:14px}
+details.lang summary{cursor:pointer;list-style:none;padding:6px 12px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-weight:500;white-space:nowrap}
+details.lang summary::-webkit-details-marker{display:none}
+details.lang summary:hover{color:var(--ink);border-color:var(--ink)}
+.lang-menu{position:absolute;right:0;top:calc(100% + 8px);background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px;display:grid;grid-template-columns:1fr 1fr;gap:2px 8px;width:290px;max-width:calc(100vw - 32px);max-height:70vh;overflow:auto;box-shadow:0 12px 32px rgba(10,10,10,.12);z-index:10}
+.lang-menu a{color:var(--ink);text-decoration:none;padding:5px 8px;border-radius:8px}
+.lang-menu a:hover{background:var(--soft)}
+.lang-menu a[aria-current]{color:var(--accent-ink);font-weight:700}
+.top-right{display:flex;align-items:center}
 .hero{padding:64px 0 48px;display:grid;grid-template-columns:1.25fr .9fr;gap:36px;align-items:center}
 @media(max-width:860px){.hero{grid-template-columns:1fr;padding-top:40px}}
 h1{font-size:clamp(36px,6vw,60px);line-height:1.04;margin:0 0 20px;letter-spacing:-.035em;font-weight:800}
@@ -80,7 +91,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 48px;font-size:14px;color
 
 <header class="top"><div class="wrap">
   <a class="brand" href="#"><svg width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke-width="5" stroke-linecap="round"><path d="M24 5a19 19 0 0 1 16.5 9.5" stroke="#00b8a9"/><path d="M42.9 20.6a19 19 0 0 1-6.5 17.3" stroke="#0a0a0a"/><path d="M30.6 41.8a19 19 0 0 1-17.8-1.9" stroke="#0a0a0a"/><path d="M8.2 34.6a19 19 0 0 1-2.9-17.6" stroke="#0a0a0a"/><path d="M9.5 11.3A19 19 0 0 1 17.6 6.1" stroke="#0a0a0a"/></g><circle cx="24" cy="24" r="5" fill="#ff4d5e"/></svg>Agora</a>
-  <nav><a href="#news">News</a><a href="#how">How it works</a><a href="#claims">Claims</a><a href="#corrections">Corrections</a><a href="#funding">Funding</a><a href="#status">Status</a><a href="/declaration/">Declaration</a></nav>
+  <div class="top-right"><nav><a href="#news">News</a><a href="#how">How it works</a><a href="#claims">Claims</a><a href="#corrections">Corrections</a><a href="#funding">Funding</a><a href="#status">Status</a><a href="/declaration/">Declaration</a></nav><!-- lang:start --><details class="lang"><summary aria-label="Language">&#127760; English</summary><div class="lang-menu"><a href="/" hreflang="en" lang="en" aria-current="true">English</a><a href="/de/" hreflang="de" lang="de">Deutsch</a><a href="/fr/" hreflang="fr" lang="fr">Français</a><a href="/it/" hreflang="it" lang="it">Italiano</a><a href="/es/" hreflang="es" lang="es">Español</a><a href="/pt/" hreflang="pt" lang="pt">Português</a><a href="/ru/" hreflang="ru" lang="ru">Русский</a><a href="/uk/" hreflang="uk" lang="uk">Українська</a><a href="/be/" hreflang="be" lang="be">Беларуская</a><a href="/pl/" hreflang="pl" lang="pl">Polski</a><a href="/cs/" hreflang="cs" lang="cs">Čeština</a><a href="/sk/" hreflang="sk" lang="sk">Slovenčina</a><a href="/sl/" hreflang="sl" lang="sl">Slovenščina</a><a href="/sr/" hreflang="sr" lang="sr">Српски</a><a href="/hu/" hreflang="hu" lang="hu">Magyar</a><a href="/lv/" hreflang="lv" lang="lv">Latviešu</a><a href="/lt/" hreflang="lt" lang="lt">Lietuvių</a><a href="/et/" hreflang="et" lang="et">Eesti</a><a href="/sv/" hreflang="sv" lang="sv">Svenska</a><a href="/no/" hreflang="no" lang="no">Norsk</a><a href="/ja/" hreflang="ja" lang="ja">日本語</a><a href="/ko/" hreflang="ko" lang="ko">한국어</a></div></details><!-- lang:end --></div>
 </div></header>
 
 <main class="wrap">
@@ -294,7 +305,7 @@ make eval</pre>
       <li>The roadmap (community feedback in Q3 2026, EIP submission) did not take place.</li>
       <li>A site meant to be neutral carried the imagery of one organisation.</li>
     </ul>
-    The earlier page remains readable, unchanged: <a href="archive/2026-07-05/index.html">archive/2026-07-05</a>.</div>
+    The earlier page remains readable, unchanged: <a href="/archive/2026-07-05/">archive/2026-07-05</a>.</div>
   <div class="correction"><b>11 Oct 2026: DWF pilot.</b> Documents in a Gravit repository described a joint pilot with DWF
     as live on Solana with $18.4M routed. That was a plan, not a fact.
     <a href="https://github.com/gon-foundation/gravit-dwf-poc/blob/main/CORRECTION.md">Correction</a>.</div>
