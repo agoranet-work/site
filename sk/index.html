@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agora: verejné námestie na overovanie tvrdení</title>
+<meta name="description" content="Agora je verejné námestie, kde zverejnené tvrdenia prichádzajú so svojimi údajmi a jedným príkazom a ktokoľvek ich môže overiť bez toho, aby sa pýtal autora alebo mu dôveroval.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke-width='5' stroke-linecap='round'%3E%3Cpath d='M24 5a19 19 0 0 1 16.5 9.5' stroke='%2300b8a9'/%3E%3Cpath d='M42.9 20.6a19 19 0 0 1-6.5 17.3' stroke='%230a0a0a'/%3E%3Cpath d='M30.6 41.8a19 19 0 0 1-17.8-1.9' stroke='%230a0a0a'/%3E%3Cpath d='M8.2 34.6a19 19 0 0 1-2.9-17.6' stroke='%230a0a0a'/%3E%3Cpath d='M9.5 11.3A19 19 0 0 1 17.6 6.1' stroke='%230a0a0a'/%3E%3C/g%3E%3Ccircle cx='24' cy='24' r='5' fill='%23ff4d5e'/%3E%3C/svg%3E">
+<!-- alt:start --><link rel="alternate" hreflang="en" href="https://agoranet.work/"><link rel="alternate" hreflang="de" href="https://agoranet.work/de/"><link rel="alternate" hreflang="fr" href="https://agoranet.work/fr/"><link rel="alternate" hreflang="it" href="https://agoranet.work/it/"><link rel="alternate" hreflang="es" href="https://agoranet.work/es/"><link rel="alternate" hreflang="pt" href="https://agoranet.work/pt/"><link rel="alternate" hreflang="ru" href="https://agoranet.work/ru/"><link rel="alternate" hreflang="uk" href="https://agoranet.work/uk/"><link rel="alternate" hreflang="be" href="https://agoranet.work/be/"><link rel="alternate" hreflang="pl" href="https://agoranet.work/pl/"><link rel="alternate" hreflang="cs" href="https://agoranet.work/cs/"><link rel="alternate" hreflang="sk" href="https://agoranet.work/sk/"><link rel="alternate" hreflang="sl" href="https://agoranet.work/sl/"><link rel="alternate" hreflang="sr" href="https://agoranet.work/sr/"><link rel="alternate" hreflang="hu" href="https://agoranet.work/hu/"><link rel="alternate" hreflang="lv" href="https://agoranet.work/lv/"><link rel="alternate" hreflang="lt" href="https://agoranet.work/lt/"><link rel="alternate" hreflang="et" href="https://agoranet.work/et/"><link rel="alternate" hreflang="sv" href="https://agoranet.work/sv/"><link rel="alternate" hreflang="no" href="https://agoranet.work/no/"><link rel="alternate" hreflang="ja" href="https://agoranet.work/ja/"><link rel="alternate" hreflang="ko" href="https://agoranet.work/ko/"><link rel="alternate" hreflang="x-default" href="https://agoranet.work/"><!-- alt:end -->
+<style>
+:root{
+  --bg:#ffffff; --surface:#ffffff; --soft:#f5f7f7; --ink:#0a0a0a; --muted:#4b5563; --line:#e5e7eb;
+  --accent:#00b8a9; --accent-ink:#007a70; --accent-soft:#d6fff9; --coral:#ff4d5e;
+  --ok:#007a70; --ok-soft:#d6fff9; --warn:#a15c00; --warn-soft:#fff3c4; --bad:#e8233a; --bad-soft:#ffe1e3; --code:#f3f4f6;
+  --sans:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans)}
+a{color:var(--accent-ink);text-underline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header.top{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);z-index:5}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+nav{display:flex}
+nav a{color:var(--muted);text-decoration:none;font-size:14.5px;margin-left:18px;font-weight:500;white-space:nowrap}
+nav a:hover{color:var(--ink)}
+@media(max-width:1000px){nav{display:none}}
+details.lang{position:relative;margin-left:22px;font-size:14px}
+details.lang summary{cursor:pointer;list-style:none;padding:6px 12px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-weight:500;white-space:nowrap}
+details.lang summary::-webkit-details-marker{display:none}
+details.lang summary:hover{color:var(--ink);border-color:var(--ink)}
+.lang-menu{position:absolute;right:0;top:calc(100% + 8px);background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px;display:grid;grid-template-columns:1fr 1fr;gap:2px 8px;width:290px;max-width:calc(100vw - 32px);max-height:70vh;overflow:auto;box-shadow:0 12px 32px rgba(10,10,10,.12);z-index:10}
+.lang-menu a{color:var(--ink);text-decoration:none;padding:5px 8px;border-radius:8px}
+.lang-menu a:hover{background:var(--soft)}
+.lang-menu a[aria-current]{color:var(--accent-ink);font-weight:700}
+.top-right{display:flex;align-items:center}
+.hero{padding:64px 0 48px;display:grid;grid-template-columns:1.25fr .9fr;gap:36px;align-items:center}
+@media(max-width:860px){.hero{grid-template-columns:1fr;padding-top:40px}}
+h1{font-size:clamp(36px,6vw,60px);line-height:1.04;margin:0 0 20px;letter-spacing:-.035em;font-weight:800}
+h1 em{font-style:normal;color:var(--accent)}
+.lead{font-size:19px;color:var(--muted);max-width:620px;margin:0 0 26px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 8px}
+.btn{display:inline-block;padding:12px 22px;border-radius:999px;font-weight:650;font-size:15px;text-decoration:none}
+.btn1{background:var(--accent);color:#fff}.btn1:hover{background:#00a395}
+.btn2{border:2px solid var(--ink);color:var(--ink)}.btn2:hover{background:var(--ink);color:#fff}
+.panel{background:var(--accent);border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:12px}
+.rc{background:#fff;border-radius:14px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--ink)}
+.panel small{color:#e6fffb;font-size:13px}
+h2{font-size:clamp(26px,3.6vw,36px);line-height:1.15;margin:0 0 14px;letter-spacing:-.025em;font-weight:800}
+h3{font-size:18px;margin:0 0 6px}
+section{padding:52px 0;border-top:1px solid var(--line)}
+p{margin:0 0 14px}
+.muted{color:var(--muted)}
+.notice{background:var(--warn-soft);border-left:5px solid #f5b400;padding:16px 18px;border-radius:10px;margin:0 0 40px}
+.notice b{color:var(--warn)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+@media(max-width:760px){.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:460px){.steps{grid-template-columns:1fr}}
+.step{background:var(--soft);border-radius:16px;padding:16px}
+.step .n{font:700 13px var(--mono);color:var(--accent-ink)}
+.step p{font-size:15px;margin:6px 0 0;color:var(--muted)}
+.results{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.tag{display:inline-block;font:700 12px var(--mono);padding:4px 10px;border-radius:999px;white-space:nowrap}
+.t-ok{background:var(--ok-soft);color:var(--ok)}
+.t-bad{background:var(--bad-soft);color:var(--bad)}
+.t-warn{background:var(--warn-soft);color:var(--warn)}
+.t-plain{background:var(--code);color:var(--muted)}
+.case{background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:24px;margin:18px 0}
+.case:hover{border-color:var(--accent)}
+.case-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:10px;color:var(--muted);font-size:15px}
+.case-id{font:700 13px var(--mono);color:var(--accent-ink)}
+.claim{font-weight:750;font-size:20px;line-height:1.35;margin:4px 0 14px;letter-spacing:-.01em}
+dl{display:grid;grid-template-columns:150px 1fr;gap:6px 14px;margin:0 0 14px;font-size:15px}
+dt{color:var(--muted)}
+dd{margin:0;overflow-wrap:anywhere}
+@media(max-width:560px){dl{grid-template-columns:1fr}dt{margin-top:6px}}
+pre{background:#0a0a0a;color:#e6fffb;border-radius:14px;padding:14px 16px;overflow-x:auto;font:13.5px/1.55 var(--mono);margin:0 0 14px}
+code{font-family:var(--mono);font-size:.9em;background:var(--code);padding:1px 5px;border-radius:5px}
+pre code{background:none;padding:0}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:13px}
+.tablewrap{overflow-x:auto}
+.correction{border-left:5px solid var(--coral);background:#fff5f6;padding:14px 18px;border-radius:10px;margin:14px 0}
+footer{border-top:1px solid var(--line);padding:28px 0 48px;font-size:14px;color:var(--muted)}
+.news{list-style:none;padding:0;margin:0}.news li{padding:10px 0;border-bottom:1px solid #e5e5e5}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="#"><svg width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke-width="5" stroke-linecap="round"><path d="M24 5a19 19 0 0 1 16.5 9.5" stroke="#00b8a9"/><path d="M42.9 20.6a19 19 0 0 1-6.5 17.3" stroke="#0a0a0a"/><path d="M30.6 41.8a19 19 0 0 1-17.8-1.9" stroke="#0a0a0a"/><path d="M8.2 34.6a19 19 0 0 1-2.9-17.6" stroke="#0a0a0a"/><path d="M9.5 11.3A19 19 0 0 1 17.6 6.1" stroke="#0a0a0a"/></g><circle cx="24" cy="24" r="5" fill="#ff4d5e"/></svg>Agora</a>
+  <div class="top-right"><nav><a href="#news">Novinky</a><a href="#how">Ako to funguje</a><a href="#claims">Tvrdenia</a><a href="#corrections">Opravy</a><a href="#funding">Financovanie</a><a href="#status">Stav</a><a href="/declaration/">Deklarácia</a></nav><!-- lang:start --><details class="lang"><summary aria-label="Language">&#127760; Slovenčina</summary><div class="lang-menu"><a href="/" hreflang="en" lang="en">English</a><a href="/de/" hreflang="de" lang="de">Deutsch</a><a href="/fr/" hreflang="fr" lang="fr">Français</a><a href="/it/" hreflang="it" lang="it">Italiano</a><a href="/es/" hreflang="es" lang="es">Español</a><a href="/pt/" hreflang="pt" lang="pt">Português</a><a href="/ru/" hreflang="ru" lang="ru">Русский</a><a href="/uk/" hreflang="uk" lang="uk">Українська</a><a href="/be/" hreflang="be" lang="be">Беларуская</a><a href="/pl/" hreflang="pl" lang="pl">Polski</a><a href="/cs/" hreflang="cs" lang="cs">Čeština</a><a href="/sk/" hreflang="sk" lang="sk" aria-current="true">Slovenčina</a><a href="/sl/" hreflang="sl" lang="sl">Slovenščina</a><a href="/sr/" hreflang="sr" lang="sr">Српски</a><a href="/hu/" hreflang="hu" lang="hu">Magyar</a><a href="/lv/" hreflang="lv" lang="lv">Latviešu</a><a href="/lt/" hreflang="lt" lang="lt">Lietuvių</a><a href="/et/" hreflang="et" lang="et">Eesti</a><a href="/sv/" hreflang="sv" lang="sv">Svenska</a><a href="/no/" hreflang="no" lang="no">Norsk</a><a href="/ja/" hreflang="ja" lang="ja">日本語</a><a href="/ko/" hreflang="ko" lang="ko">한국어</a></div></details><!-- lang:end --></div>
+</div></header>
+
+<main class="wrap">
+
+<div class="hero">
+  <div>
+  <h1>Verejné námestie na <em>overovanie tvrdení.</em></h1>
+  <p class="lead">Tvrdenie zverejnené tu prichádza so svojimi údajmi a jedným príkazom. Ktokoľvek ho môže spustiť bez toho, aby sa pýtal autora, a bez toho, aby mu dôveroval. Tvrdenie sa považuje za <b>nezávisle reprodukované</b> až vtedy, keď ho reprodukovali ľudia, ktorí nie sú jeho autorom.</p>
+  <div class="btns"><a class="btn btn1" href="#claims">Pozrieť tvrdenia</a><a class="btn btn2" href="https://github.com/agoranet-work/claims">Poslať potvrdenie</a></div>
+  </div>
+  <div class="panel"><svg width="64" height="64" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke-width="5" stroke-linecap="round"><path d="M24 5a19 19 0 0 1 16.5 9.5" stroke="#ffffff"/><path d="M42.9 20.6a19 19 0 0 1-6.5 17.3" stroke="#0a0a0a"/><path d="M30.6 41.8a19 19 0 0 1-17.8-1.9" stroke="#0a0a0a"/><path d="M8.2 34.6a19 19 0 0 1-2.9-17.6" stroke="#0a0a0a"/><path d="M9.5 11.3A19 19 0 0 1 17.6 6.1" stroke="#0a0a0a"/></g><circle cx="24" cy="24" r="5" fill="#ff4d5e"/></svg>
+    <div class="rc">A-005 · L. Kroehl <span class="tag t-ok">REPRODUCED</span></div>
+    <div class="rc">A-005 · J. He <span class="tag t-ok">REPRODUCED</span></div>
+    <div class="rc">A-005 · K. Gruszka <span class="tag t-ok">REPRODUCED</span></div>
+    <div class="rc">A-005 · V. Lenskii <span class="tag t-ok">REPRODUCED</span></div>
+    <div class="rc">A-001 · Python 3.12 <span class="tag t-ok">REPRODUCED</span></div>
+    <div class="rc">A-001 · Python 3.9 <span class="tag t-bad">NOT REPRODUCED</span></div>
+    <div class="rc">A-004 · signed verdict <span class="tag t-ok">REPRODUCED</span></div>
+    <div class="rc">A-001 · Python 3.12 <span class="tag t-ok">REPRODUCED</span></div>
+    <small>Najnovšie potvrdenia. A-005: four receipts from outside the team, 13 to 15 Dec 2026.</small>
+  </div>
+</div>
+  <div class="notice" id="status-short"><b>Úprimný stav.</b> Agoru založil 13. októbra 2026 jediný človek, Dr. Alex Konviser, ktorý založil aj Gravit Open Network Foundation. Preto <b>ešte nie je nezávislá</b>. Prvé tvrdenia nižšie pochádzajú od tejto nadácie: kto námestie otvára, je na ňom overovaný ako prvý. <a href="#status">Čo si nezávislosť vyžiada.</a></div>
+
+<section id="news">
+  <h2>Novinky</h2>
+  <p class="muted"><i>Tvrdenia, potvrdenia, novinky a opravy sa zaznamenávajú v angličtine, v jazyku, v ktorom sa podávajú.</i></p>
+  <ul class="news">
+    <li><b>15 Dec 2026.</b> A fourth receipt for claim A-005: Lars Kroehl (MolTrust) repeated seeds 36391 to 36490, 1,000,000 cases, at commit f820543 in a sandbox without network: all 100 seed reports identical to the published ones. He also ran the same seeds on release 0.9.1: Python and Rust again identical, but the counts differ from the published lines, as expected after the fix of advisory GHSA-8m5r-qjj5-7697. He too runs the author's code.</li>
+    <li><b>14 Dec 2026.</b> A third receipt for claim A-005: James He repeated seeds 31000 to 31099, 1,000,000 cases, on his own machine: all 100 seed reports identical to the published ones. He too runs the author's code.</li>
+    <li><b>14 Dec 2026.</b> Claim A-005 independently reproduced twice. On 13 December Vladislav Lenskii (Yumi Finance) repeated 100 seeds, 1,000,000 cases, and Konrad Gruszka (b7n0de) repeated 98 seeds, 980,000 cases, each on their own machine with their own seeds: all seed reports identical to the published ones. Both run the author's code; neither is an independent implementation or a security audit.</li>
+    <li><b>10 Dec 2026.</b> Claim A-005 added: 100,000,000 generated cases decided identically by the Python and Rust kernels of the Gravit Verifier, 300,000,000 in total. Author only so far; a part of a later run will be repeated by someone outside the team.</li>
+    <li><b>10 Dec 2026.</b> Two findings by outside reviewers added under Corrections (25 and 30 October). Links point to the repositories' current home, gon-foundation; the old addresses still redirect.</li>
+    <li><b>21 Oct 2026.</b> First independent receipt on this square: Iman Schrock (EMILIA Protocol) reproduced claim A-004.</li>
+    <li><b>13 Oct 2026.</b> Agora relaunched as a public square for checking claims, with claims A-001 to A-003 by their first author.</li>
+  </ul>
+</section>
+
+<section id="how">
+  <h2>Ako to funguje</h2>
+  <div class="steps">
+    <div class="step"><span class="n">1 · Tvrdenie</span><p>Jedna veta, ktorá môže byť pravdivá alebo nepravdivá, s autorom a dátumom.</p></div>
+    <div class="step"><span class="n">2 · Údaje a príkaz</span><p>Verejné údaje, kód v pevnej verzii a jeden príkaz, ktorý výsledok znovu vypočíta.</p></div>
+    <div class="step"><span class="n">3 · Potvrdenia</span><p>Každý, kto overenie vykoná, zverejní potvrdenie: čo spustil, kde a čo vyšlo.</p></div>
+    <div class="step"><span class="n">4 · Stav</span><p>Odvodzuje sa z potvrdení a nikdy sa nenastavuje ručne. Nič sa nemaže: opravy sa pridávajú.</p></div>
+  </div>
+  <h3 style="margin-top:28px">Tri možné výsledky overenia</h3>
+  <div class="results">
+    <span class="tag t-ok">REPRODUCED</span>
+    <span class="tag t-bad">NOT REPRODUCED</span>
+    <span class="tag t-warn">INSUFFICIENT DATA</span>
+  </div>
+  <p class="muted">Neúspešné overenie je výsledok, nie nepríjemnosť: zverejňuje sa ako každé iné. INSUFFICIENT DATA znamená, že overenie sa nepodarilo dokončiť. To je iný fakt ako tvrdenie, ktoré bolo overené a neobstálo.</p>
+  <h3 style="margin-top:22px">Stav tvrdenia</h3>
+  <div class="tablewrap"><table>
+    <tr><th>Stav</th><th>Kedy</th></tr>
+    <tr><td><span class="tag t-plain">AUTHOR ONLY</span></td><td>Reprodukoval ho len autor.</td></tr>
+    <tr><td><span class="tag t-ok">INDEPENDENTLY REPRODUCED (n)</span></td><td>n potvrdení od ľudí, ktorí nie sú spojení s autorom, a žiadne nevyriešené zlyhanie.</td></tr>
+    <tr><td><span class="tag t-bad">DISPUTED</span></td><td>Aspoň jedno potvrdenie NOT REPRODUCED, na ktoré autor neodpovedal zverejnenou opravou.</td></tr>
+  </table></div>
+  <h3 style="margin-top:22px">Potvrdenie <span class="muted" style="font-weight:400">(návrh formátu 0)</span></h3>
+<pre>{
+  "claim": "A-001",
+  "checker": "name or pseudonym, and any relation to the author",
+  "date": "2026-10-13",
+  "environment": "macOS 27, Python 3.12.x",
+  "command": "make eval",
+  "code_version": "commit or tag that was run",
+  "result": "REPRODUCED | NOT REPRODUCED | INSUFFICIENT DATA",
+  "output_sha256": "hash of the full output",
+  "notes": "anything that went wrong or differed"
+}</pre>
+  <p class="muted">Potvrdenia sa uchovávajú vo verejnom repozitári <a href="https://github.com/agoranet-work/claims">agoranet-work/claims</a> (formát: <a href="https://github.com/agoranet-work/claims/blob/main/schema/receipt.schema.json">receipt.schema.json</a>). Jeho históriu nemožno prepísať, takže žiadne potvrdenie nemôže nepozorovane zmiznúť. Podpísané potvrdenia (Ed25519) sú plánované.</p>
+</section>
+
+<section id="claims">
+  <h2>Tvrdenia</h2>
+  <p class="muted"><i>Tvrdenia, potvrdenia, novinky a opravy sa zaznamenávajú v angličtine, v jazyku, v ktorom sa podávajú.</i></p>
+  <p class="muted">Tvrdenia A-001 až A-003 sa znovu počítajú tým istým príkazom z čistej kópie verejného repozitára:</p>
+<pre>git clone https://github.com/gon-foundation/gravit-eval-pack
+cd gravit-eval-pack
+make eval</pre>
+
+  <div class="case">
+    <div class="case-head"><div><span class="case-id">A-001</span> · Autor: Gravit Open Network Foundation · 13 Oct 2026</div><span class="tag t-plain">AUTHOR ONLY</span></div>
+    <p class="claim">The Gravit Verifier v0.5.0 decides all 40 published test vectors exactly as recorded, byte for byte, including each decision identifier.</p>
+    <dl>
+      <dt>Kód</dt><dd><a href="https://github.com/gon-foundation/verifier">verifier</a>, tag v0.5.0, run by <a href="https://github.com/gon-foundation/gravit-eval-pack">gravit-eval-pack</a> at commit <code>25f3f79</code> (run <code>git checkout 25f3f79</code> before <code>make eval</code>; later commits of the pack test v0.6.0)</dd>
+      <dt>Očakávaný výstup</dt><dd>section 1 of the report, ending in <code>ALL REPRODUCED</code></dd>
+      <dt>Hranice</dt><dd>Reproducing the vectors shows that the code does what the vectors record, not that the vectors cover everything. v0.5.0 had a defect the vectors did not test; see Corrections, 13 Oct 2026, verifier.</dd>
+      <dt>Nezávislé potvrdenia</dt><dd>none yet</dd>
+    </dl>
+    <h3>Potvrdenia</h3>
+    <div class="tablewrap"><table>
+      <tr><th>Dátum</th><th>Overovateľ</th><th>Prostredie</th><th>Výsledok</th></tr>
+      <tr><td>13 Oct 2026</td><td>author</td><td>clean clone, macOS, system Python 3.9.6</td><td><span class="tag t-bad">NOT REPRODUCED</span><br><span class="muted">Installation failed: the pack needs Python ≥ 3.10 but did not say so, and left a broken environment behind. Fixed on 13 Oct 2026 in <a href="https://github.com/gon-foundation/gravit-eval-pack/pull/2">eval-pack #2</a>: the pack now picks Python ≥ 3.10 itself or stops with a clear message.</span></td></tr>
+      <tr><td>13 Oct 2026</td><td>author</td><td>same machine, Python 3.12</td><td><span class="tag t-ok">REPRODUCED</span></td></tr>
+    </table></div>
+  </div>
+
+  <div class="case">
+    <div class="case-head"><div><span class="case-id">A-002</span> · Autor: Gravit Open Network Foundation · 13 Oct 2026</div><span class="tag t-plain">AUTHOR ONLY</span></div>
+    <p class="claim">In a simulation with 100 honest and 1000 Sybil nodes over 30 rounds, the consensus engine ends with confidence 0.9874 in the true claim and 0.0126 in the false one.</p>
+    <dl>
+      <dt>Kód</dt><dd><a href="https://github.com/gon-foundation/gravit-grover">gravit-grover</a> at commit 4ad9e5c</dd>
+      <dt>Očakávaný výstup</dt><dd>section 3 of the report</dd>
+      <dt>Hranice</dt><dd>A simulation of the model, not a measurement of a deployed network.</dd>
+      <dt>Nezávislé potvrdenia</dt><dd>none yet</dd>
+    </dl>
+    <h3>Potvrdenia</h3>
+    <div class="tablewrap"><table>
+      <tr><th>Dátum</th><th>Overovateľ</th><th>Prostredie</th><th>Výsledok</th></tr>
+      <tr><td>13 Oct 2026</td><td>author</td><td>clean clone, macOS, Python 3.12</td><td><span class="tag t-ok">REPRODUCED</span></td></tr>
+    </table></div>
+  </div>
+
+  <div class="case">
+    <div class="case-head"><div><span class="case-id">A-003</span> · Autor: Gravit Open Network Foundation · 13 Oct 2026</div><span class="tag t-plain">AUTHOR ONLY</span></div>
+    <p class="claim">On a 3000-claim trace, a decision threshold of θ = 0.73 gives a true positive rate of 91.7 % (1376/1500) and a false positive rate of 7.3 % (110/1500), and the rates are the same for every θ from 0.11 to 0.78.</p>
+    <dl>
+      <dt>Kód</dt><dd><a href="https://github.com/gon-foundation/gravit-grover">gravit-grover</a> at commit 4ad9e5c, seed 20261011</dd>
+      <dt>Odtlačok</dt><dd><code>sha256:370326aa26d4cf7e5c87fa66e9809e6eeb451a29697ee7c9117b60d5599ac25d</code> (Merkle root of the trace)</dd>
+      <dt>Zverejnené v</dt><dd><a href="https://datatracker.ietf.org/doc/draft-gravit-gevp/08/">Internet-Draft draft-gravit-gevp-08</a>, section 9</dd>
+      <dt>Nezávislé potvrdenia</dt><dd>none yet</dd>
+    </dl>
+    <div class="correction"><b>Correction on record.</b> Revisions -00 to -07 of the same draft reported 93.4 % and 0.4 % at θ = 0.73.
+      No program that produces those figures exists, and they could not be reproduced. They are superseded by the
+      figures above and remain readable in the earlier revisions.</div>
+    <h3>Potvrdenia</h3>
+    <div class="tablewrap"><table>
+      <tr><th>Dátum</th><th>Overovateľ</th><th>Prostredie</th><th>Výsledok</th></tr>
+      <tr><td>13 Oct 2026</td><td>author</td><td>clean clone, macOS, Python 3.12</td><td><span class="tag t-ok">REPRODUCED</span></td></tr>
+    </table></div>
+  </div>
+
+  <div class="case">
+    <div class="case-head"><div><span class="case-id">A-004</span> · Autor: Gravit Open Network Foundation · 13 Oct 2026</div><span class="tag t-ok">INDEPENDENTLY REPRODUCED (1)</span></div>
+    <p class="claim">From release v0.6.0, the Gravit Verifier applies the signed result of an evidence record: an admissible record signed false blocks a Verified Fact, and a record signed null is not counted as support.</p>
+    <dl>
+      <dt>Kód</dt><dd><a href="https://github.com/gon-foundation/verifier/releases/tag/v0.6.0">verifier v0.6.0</a>, rule CANON-RES-012, seven new test vectors</dd>
+      <dt>Zistenie</dt><dd>12 Oct 2026: Iman Schrock, EMILIA Protocol, reported with a reproduction that release v0.5.0 ignored the signed result. In the SAFR v1.1 reference adapter, records signed true, false or null all produced a Verified Fact with identical decision IDs, and the repeat submission was disposed as Auto-Execute. Public demo keys; no payment was executed.</dd>
+      <dt>Oprava</dt><dd>13 Oct 2026: verifier v0.6.0</dd>
+      <dt>Príkaz</dt><dd><code>git clone https://github.com/gon-foundation/verifier &amp;&amp; cd verifier &amp;&amp; git checkout v0.6.0 &amp;&amp; pip install -e . &amp;&amp; python tools/verify_golden.py</code>; the Rust port: <code>cd rust &amp;&amp; cargo test</code></dd>
+      <dt>Očakávaný výstup</dt><dd><code>47/47 vectors reproduced</code></dd>
+      <dt>Rozsah</dt><dd>This entry covers this one finding and its fix. It is not a review of the Gravit Verifier as a whole.</dd>
+    </dl>
+    <h3>Potvrdenia</h3>
+    <div class="tablewrap"><table>
+      <tr><th>Dátum</th><th>Overovateľ</th><th>Prostredie</th><th>Výsledok</th></tr>
+      <tr><td>13 Oct 2026</td><td>Iman Schrock, EMILIA Protocol (external reviewer)</td><td>verifier v0.6.0 and the updated SAFR adapter, Python and Rust: 47 of 47 vectors; true permits Auto-Execute, false and null escalate</td><td><span class="tag t-ok">REPRODUCED</span></td></tr>
+    </table></div>
+  </div>
+
+  <div class="case">
+    <div class="case-head"><div><span class="case-id">A-005</span> · Autor: Gravit Open Network Foundation · 10 Dec 2026</div><span class="tag t-ok">INDEPENDENTLY REPRODUCED (4)</span></div>
+    <p class="claim">On 100,000,000 generated cases (seeds 30001 to 40000, 10,000 cases each), the Python reference kernel and the Rust port of the Gravit Verifier produce identical DecisionRecords, decision identifier included. Together with the runs of 6 to 7 and 9 to 10 November 2026, 300,000,000 cases have been decided identically.</p>
+    <dl>
+      <dt>Kód</dt><dd><a href="https://github.com/gon-foundation/verifier">verifier</a> at commit <code>f820543</code> (after v0.9.0), <code>tools/difftest_runner.py</code></dd>
+      <dt>Príkaz</dt><dd><code>git checkout 97fedf4 &amp;&amp; pip install -e . &amp;&amp; (cd rust &amp;&amp; cargo build --release --example replay) &amp;&amp; python tools/difftest_runner.py . 39001 39010 2 /tmp/ten-seeds.jsonl</code>; any seeds from 30001 to 40000. Run at commit <code>97fedf4</code>: later commits include the fix of advisory GHSA-8m5r-qjj5-7697 (v0.9.1), which changes the decision in about 1 % of the generated cases.</dd>
+      <dt>Očakávaný výstup</dt><dd>for each seed, the same counts, <code>by_class</code> and <code>weights</code> as its line in <code>seeds.jsonl.gz</code>; timings differ</dd>
+      <dt>Správa</dt><dd><a href="https://github.com/gon-foundation/verifier/tree/main/reports/difftest-ext-2026-12-10">reports/difftest-ext-2026-12-10</a></dd>
+      <dt>Rozsah</dt><dd>Agreement shows that the two implementations behave alike, also on malformed and adversarial input. It does not show that the behaviour is what the drafts intend. Both implementations come from the same team.</dd>
+      <dt>Nezávislé potvrdenia</dt><dd>4: Vladislav Lenskii, personal acquaintance of the founder, not a member or partner; Konrad Gruszka, no relation; James He, no relation; Lars Kroehl, no relation</dd>
+    </dl>
+    <h3>Potvrdenia</h3>
+    <div class="tablewrap"><table>
+      <tr><th>Dátum</th><th>Overovateľ</th><th>Prostredie</th><th>Výsledok</th></tr>
+      <tr><td>15 Dec 2026</td><td>Lars Kroehl, MolTrust</td><td>Apple M4, macOS 27.2, Python 3.12, rustc 1.100, sandbox, offline: seeds 36391 to 36490 at f820543, 1,000,000 cases identical to the published lines. On 0.9.1 the same seeds do not match the published lines, as expected after the fix. <a href="https://github.com/agoranet-work/claims/blob/main/receipts/A-005/2026-12-15-lars-kroehl.json">Receipt</a></td><td><span class="tag t-ok">REPRODUCED</span></td></tr>
+      <tr><td>14 Dec 2026</td><td>James He</td><td>Debian 13, Python 3.12, rustc 1.100: seeds 31000 to 31099, 1,000,000 cases identical to the published lines. <a href="https://github.com/agoranet-work/claims/blob/main/receipts/A-005/2026-12-14-james-he.json">Receipt</a></td><td><span class="tag t-ok">REPRODUCED</span></td></tr>
+      <tr><td>13 Dec 2026</td><td>Konrad Gruszka, b7n0de</td><td>Ubuntu 22.04, Python 3.10, rustc 1.95, offline: 98 own seeds, 980,000 cases identical to the published lines; 1,000,000 further cases, Python and Rust identical. <a href="https://b7n0de.com/external-reproduction/gravit-verifier-2026-12-13/">Run data</a></td><td><span class="tag t-ok">REPRODUCED</span></td></tr>
+      <tr><td>13 Dec 2026</td><td>Vladislav Lenskii, Yumi Finance</td><td>Apple M2 Pro, macOS 15.6, Python 3.13, rustc 1.89: 100 own seeds, 1,000,000 cases identical to the published lines. <a href="https://github.com/gon-foundation/verifier/tree/main/reports/external-2026-12-13">Report</a></td><td><span class="tag t-ok">REPRODUCED</span></td></tr>
+      <tr><td>10 Dec 2026</td><td>author</td><td>Debian 12 server and Apple M1, 10,000 seeds, no failed seed</td><td><span class="tag t-ok">REPRODUCED</span></td></tr>
+    </table></div>
+  </div>
+
+  <p><b>Check us.</b> If you run the command, add your receipt to
+    <a href="https://github.com/agoranet-work/claims">agoranet-work/claims</a> (a pull request, or
+    <a href="https://github.com/agoranet-work/claims/issues/new">an issue</a>), whatever the result.
+    A failure is as welcome as a success.</p>
+</section>
+
+<section id="corrections">
+  <h2>Opravy</h2>
+  <p class="muted"><i>Tvrdenia, potvrdenia, novinky a opravy sa zaznamenávajú v angličtine, v jazyku, v ktorom sa podávajú.</i></p>
+  <p class="muted">Chyby sa opravujú doplnením záznamu, nikdy jeho vymazaním.</p>
+  <div class="correction"><b>30 Oct 2026: Gravit Verifier.</b> James He showed, with a reproduction against the reference verifier and a formal proof,
+    that self-reported provenance lets a relayed copy count as a second root. The protocol cannot detect this; the limit stays visible in two test vectors
+    and in the security considerations of the draft.
+    <a href="https://github.com/gon-foundation/verifier/blob/main/CONFORMANCE.md">Details</a>.</div>
+  <div class="correction"><b>25 Oct 2026: Gravit Verifier.</b> An external review of release v0.6.0 by Konrad Gruszka, replayed in Python and Rust,
+    reported four points. The author confirmed all four and fixed them in v0.7.0.
+    <a href="https://github.com/gon-foundation/verifier/blob/main/CHANGELOG.md">Changelog</a>.</div>
+  <div class="correction"><b>13 Oct 2026: Gravit Verifier.</b> An external reviewer showed, with a reproduction, that
+    verifier v0.5.0 ignored the signed verdict of an evidence record: a record signed "check failed" or "no verdict"
+    counted towards a Verified Fact like "check passed", and in a payment scenario led to automatic execution
+    (test keys; no payment was made). The 40 published test vectors did not cover this. Fixed in
+    <a href="https://github.com/gon-foundation/verifier/releases/tag/v0.6.0">v0.6.0</a> with 7 new vectors;
+    <a href="https://github.com/gon-foundation/verifier/blob/main/docs/signed-result.md">details</a>.
+    The first finding on this square by someone other than the author.</div>
+  <div class="correction"><b>13 Oct 2026: this website.</b> From June to October 2026 this address described
+    "The Agora Network" as a validation testbed for a protocol called "ERC-8004-GT", with conformance classes,
+    four GitHub repositories and a reference implementation by the Gravit Open Network.
+    <ul>
+      <li>ERC-8004 is an Ethereum standard by other authors. "ERC-8004-GT" was not part of it, and the name is no longer used.</li>
+      <li>None of the four linked repositories existed; every link returned "not found".</li>
+      <li>The roadmap (community feedback in Q3 2026, EIP submission) did not take place.</li>
+      <li>A site meant to be neutral carried the imagery of one organisation.</li>
+    </ul>
+    The earlier page remains readable, unchanged: <a href="/archive/2026-07-05/">archive/2026-07-05</a>.</div>
+  <div class="correction"><b>11 Oct 2026: DWF pilot.</b> Documents in a Gravit repository described a joint pilot with DWF
+    as live on Solana with $18.4M routed. That was a plan, not a fact.
+    <a href="https://github.com/gon-foundation/gravit-dwf-poc/blob/main/CORRECTION.md">Correction</a>.</div>
+  <div class="correction"><b>12 Oct 2026: threshold calibration.</b> See claim A-003.</div>
+</section>
+
+<section id="funding">
+  <h2>Financovanie <span class="tag t-warn" style="vertical-align:middle">PLÁNOVANÉ · ZATIAĽ NEFUNGUJE</span></h2>
+  <p>Overovanie je práca a potrebná práca má byť zaplatená. Model, ktorý chce Agora používať:</p>
+  <ul>
+    <li><b>Autori platia za overenie.</b> Projekt, ktorý chce dať overiť svoje verejné tvrdenia, platí za každé tvrdenie pevný zverejnený poplatok.</li>
+    <li><b>Overovatelia sú platení za potvrdenie</b>, rovnakou sumou bez ohľadu na výsledok.</li>
+    <li><b>Odmena za potvrdenú chybu</b>: potvrdenie NOT REPRODUCED, ktoré vedie k zverejnenej oprave.</li>
+    <li><b>Platba nikdy nekupuje výsledok.</b> Poplatky sú stanovené vopred a nezávisia od výsledku.</li>
+  </ul>
+</section>
+
+<section id="status">
+  <h2>Stav a nezávislosť</h2>
+  <p>Agora sa nazve neutrálnou až vtedy, keď taká bude. Dovtedy tento oddiel hovorí, čím nie je.</p>
+  <div class="tablewrap"><table>
+    <tr><th>Podmienka</th><th>Dnes</th></tr>
+    <tr><td>Riadená radou s aspoň dvoma členmi, ktorí nie sú spojení s Gravit</td><td><span class="tag t-bad">NO</span> one founder</td></tr>
+    <tr><td>Tvrdenia iných autorov ako Gravit, s ich súhlasom</td><td><span class="tag t-bad">NO</span> none yet</td></tr>
+    <tr><td>Aspoň jedno nezávislé potvrdenie</td><td><span class="tag t-ok">YES</span> A-004, Iman Schrock (EMILIA Protocol), published 21 Oct 2026; A-005, four receipts of 13 to 15 Dec 2026</td></tr>
+    <tr><td>Vlastný verejný repozitár pre tvrdenia a potvrdenia</td><td><span class="tag t-ok">YES</span> <a href="https://github.com/agoranet-work/claims">agoranet-work/claims</a>, administered by an account not connected to Gravit</td></tr>
+    <tr><td>Každé tvrdenie možno znovu vypočítať jedným verejným príkazom</td><td><span class="tag t-ok">YES</span> all five: A-001 to A-003 by <code>make eval</code>, A-004 and A-005 by the command in their entry</td></tr>
+    <tr><td>Zlyhania a opravy zverejnené</td><td><span class="tag t-ok">YES</span> see above</td></tr>
+  </table></div>
+</section>
+
+</main>
+
+<footer><div class="wrap">
+  Agora · agoranet.work · prvýkrát zverejnená v júni 2026, znovu spustená 13. októbra 2026 ako verejné námestie na overovanie tvrdení, Dr. Alex Konviser. Staršia verzia: <a href="/archive/2026-07-05/">archív z 5. júla 2026</a>.
+  Táto stránka je čisté HTML, bez sledovania a bez externých zdrojov.
+  Zdroj: <a href="https://github.com/agoranet-work/site">agoranet-work/site</a>.
+</div></footer>
+
+</body>
+</html>
