@@ -66,7 +66,7 @@ p{margin:0 0 14px}
 .t-bad{background:var(--bad-soft);color:var(--bad)}
 .t-warn{background:var(--warn-soft);color:var(--warn)}
 .t-plain{background:var(--code);color:var(--muted)}
-.case{background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:24px;margin:18px 0}
+.case{scroll-margin-top:80px;background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:24px;margin:18px 0}
 .case:hover{border-color:var(--accent)}
 .case-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:10px;color:var(--muted);font-size:15px}
 .case-id{font:700 13px var(--mono);color:var(--accent-ink)}
@@ -177,7 +177,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 48px;font-size:14px;color
 cd gravit-eval-pack
 make eval</pre>
 
-  <div class="case">
+  <div class="case" id="a-001">
     <div class="case-head"><div><span class="case-id">A-001</span> · Avtor: Gravit Open Network Foundation · 13 Oct 2026</div><span class="tag t-plain">AUTHOR ONLY</span></div>
     <p class="claim">The Gravit Verifier v0.5.0 decides all 40 published test vectors exactly as recorded, byte for byte, including each decision identifier.</p>
     <dl>
@@ -194,7 +194,7 @@ make eval</pre>
     </table></div>
   </div>
 
-  <div class="case">
+  <div class="case" id="a-002">
     <div class="case-head"><div><span class="case-id">A-002</span> · Avtor: Gravit Open Network Foundation · 13 Oct 2026</div><span class="tag t-plain">AUTHOR ONLY</span></div>
     <p class="claim">In a simulation with 100 honest and 1000 Sybil nodes over 30 rounds, the consensus engine ends with confidence 0.9874 in the true claim and 0.0126 in the false one.</p>
     <dl>
@@ -210,7 +210,7 @@ make eval</pre>
     </table></div>
   </div>
 
-  <div class="case">
+  <div class="case" id="a-003">
     <div class="case-head"><div><span class="case-id">A-003</span> · Avtor: Gravit Open Network Foundation · 13 Oct 2026</div><span class="tag t-plain">AUTHOR ONLY</span></div>
     <p class="claim">On a 3000-claim trace, a decision threshold of θ = 0.73 gives a true positive rate of 91.7 % (1376/1500) and a false positive rate of 7.3 % (110/1500), and the rates are the same for every θ from 0.11 to 0.78.</p>
     <dl>
@@ -229,7 +229,7 @@ make eval</pre>
     </table></div>
   </div>
 
-  <div class="case">
+  <div class="case" id="a-004">
     <div class="case-head"><div><span class="case-id">A-004</span> · Avtor: Gravit Open Network Foundation · 13 Oct 2026</div><span class="tag t-ok">INDEPENDENTLY REPRODUCED (1)</span></div>
     <p class="claim">From release v0.6.0, the Gravit Verifier applies the signed result of an evidence record: an admissible record signed false blocks a Verified Fact, and a record signed null is not counted as support.</p>
     <dl>
@@ -247,7 +247,7 @@ make eval</pre>
     </table></div>
   </div>
 
-  <div class="case">
+  <div class="case" id="a-005">
     <div class="case-head"><div><span class="case-id">A-005</span> · Avtor: Gravit Open Network Foundation · 10 Dec 2026</div><span class="tag t-ok">INDEPENDENTLY REPRODUCED (5)</span></div>
     <p class="claim">On 100,000,000 generated cases (seeds 30001 to 40000, 10,000 cases each), the Python reference kernel and the Rust port of the Gravit Verifier produce identical DecisionRecords, decision identifier included. Together with the runs of 6 to 7 and 9 to 10 November 2026, 300,000,000 cases have been decided identically.</p>
     <dl>
