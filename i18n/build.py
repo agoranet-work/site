@@ -150,5 +150,30 @@ def main():
     print(f"built {len(LANGS) - 1} languages")
 
 
+
+def write_feed():
+    """RSS 2.0 of News and In the field (16 Dec 2026)."""
+    import re as _re, html as _h, email.utils as _eu, datetime as _d
+    src = (ROOT / "index.html").read_text(encoding="utf-8")
+    sec = _re.search(r'<h2>News</h2>(.*?)</section>', src, _re.S).group(1)
+    parts = sec.split('<h3 id="field">')
+    M = {m: i + 1 for i, m in enumerate("Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split())}
+    items = []
+    for k, part in enumerate(parts):
+        for d, body in _re.findall(r'<li><b>([^<]*)\.</b>\s*(.*?)</li>', part, _re.S):
+            w = d.split()
+            day, mon, yr = (w if len(w) == 3 else ["1"] + w)
+            dt = _d.datetime(int(yr), M[mon[:3]], int(day), tzinfo=_d.timezone.utc)
+            text = _h.unescape(_re.sub(r"<[^>]+>", "", body)).strip()
+            title = ("In the field: " if k else "") + text.split(": ")[0].split(". ")[0][:90]
+            items.append((dt, title, text, "https://agoranet.work/#" + ("field" if k else "news")))
+    items.sort(key=lambda x: x[0], reverse=True)
+    xs = "".join(f"<item><title>{_h.escape(t)}</title><link>{u}</link><guid isPermaLink=\"false\">{_h.escape(dt.date().isoformat() + ' ' + t)}</guid>"
+                 f"<pubDate>{_eu.format_datetime(dt)}</pubDate><description>{_h.escape(x)}</description></item>\n" for dt, t, x, u in items)
+    (ROOT / "feed.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>Agora</title>'
+        '<link>https://agoranet.work/</link><description>A public square for checking claims: news and independent reproduction elsewhere</description>'
+        '<language>en</language>\n' + xs + '</channel></rss>\n', encoding="utf-8")
+
 if __name__ == "__main__":
     main()
+    write_feed()
