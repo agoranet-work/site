@@ -122,6 +122,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 48px;font-size:14px;color
   <h2>Novice</h2>
   <p class="muted"><i>Trditve, potrdila, novice in popravki se beležijo v angleščini, v jeziku, v katerem so oddani.</i></p>
   <ul class="news">
+    <li><b>17 Dec 2026.</b> Claim A-006 added: on release 0.9.1, 208,820,000 generated cases decided identically by the Python and Rust kernels of the Gravit Verifier, 500,000,000 in total with the earlier runs. Author only so far; outside checkers are welcome to repeat any of its seeds.</li>
     <li><b>15 Dec 2026.</b> A fifth receipt for claim A-005: <a href="https://www.linkedin.com/in/darren-wright233/">Darren Wright</a> (<a href="https://sencor.ai/">Sencor AI</a>) repeated 120 seeds, 30362 to 30481, 1,200,000 cases, at commit 97fedf4 on a hosted runner of GitHub: all 120 seed reports identical to the published ones. The seeds were fixed by a rule recorded in the public Sigstore log before the drand beacon value they depend on existed. He too runs the author's code; he describes the check as a sample of 1.2 percent of the claim.</li>
     <li><b>15 Dec 2026.</b> A fourth receipt for claim A-005: Lars Kroehl (<a href="https://moltrust.ch/">MolTrust</a>) repeated seeds 36391 to 36490, 1,000,000 cases, at commit f820543 in a sandbox without network: all 100 seed reports identical to the published ones. He also ran the same seeds on release 0.9.1: Python and Rust again identical, but the counts differ from the published lines, as expected after the fix of advisory GHSA-8m5r-qjj5-7697. He too runs the author's code.</li>
     <li><b>14 Dec 2026.</b> A third receipt for claim A-005: James He repeated seeds 31000 to 31099, 1,000,000 cases, on his own machine: all 100 seed reports identical to the published ones. He too runs the author's code.</li>
@@ -281,6 +282,24 @@ make eval</pre>
     </table></div>
   </div>
 
+  <div class="case" id="a-006">
+    <div class="case-head"><div><span class="case-id">A-006</span> · Avtor: Gravit Open Network Foundation · 17 Dec 2026</div><span class="tag t-plain">AUTHOR ONLY</span></div>
+    <p class="claim">On release 0.9.1, 208,820,000 generated cases (seeds 40001 to 51162 and 62501 to 72220, 10,000 cases each) are decided identically by the Python reference kernel and the Rust port of the Gravit Verifier, decision identifier included. Together with the 300,000,000 cases of claim A-005 and the earlier runs, 500,000,000 cases have been decided identically.</p>
+    <dl>
+      <dt>Koda</dt><dd><a href="https://github.com/gon-foundation/verifier">verifier</a> at commit <code>21370f0</code> (release 0.9.1, with the fix of GHSA-8m5r-qjj5-7697), <code>tools/difftest_runner.py</code></dd>
+      <dt>Ukaz</dt><dd><code>git checkout 21370f0 &amp;&amp; pip install -e . &amp;&amp; (cd rust &amp;&amp; cargo build --release --example replay) &amp;&amp; python tools/difftest_runner.py . 70001 70010 2 /tmp/ten-seeds.jsonl</code>; any seeds of the two ranges</dd>
+      <dt>Pričakovani izpis</dt><dd>for each seed, the same counts, <code>by_class</code> and <code>weights</code> as its line in <code>seeds.jsonl.gz</code>; timings differ</dd>
+      <dt>Poročilo</dt><dd><a href="https://github.com/gon-foundation/verifier/tree/main/reports/difftest-1b-500m-2026-12-17">reports/difftest-1b-500m-2026-12-17</a></dd>
+      <dt>Obseg</dt><dd>Agreement shows that the two implementations behave alike, also on malformed and adversarial input. It does not show that the behaviour is what the drafts intend. Both implementations come from the same team. The seeds of A-005 do not match on this release, because the fix changes some decisions; A-006 is the claim for the current code.</dd>
+      <dt>Neodvisna potrdila</dt><dd>none yet</dd>
+    </dl>
+    <h3>Potrdila</h3>
+    <div class="tablewrap"><table>
+      <tr><th>Datum</th><th>Preverjevalec</th><th>Okolje</th><th>Rezultat</th></tr>
+      <tr><td>17 Dec 2026</td><td>author</td><td>Debian 12 server and Apple M1, 20,882 seeds, no failed seed</td><td><span class="tag t-ok">REPRODUCED</span></td></tr>
+    </table></div>
+  </div>
+
   <p><b>Check us.</b> If you run the command, add your receipt to
     <a href="https://github.com/agoranet-work/claims">agoranet-work/claims</a> (a pull request, or
     <a href="https://github.com/agoranet-work/claims/issues/new">an issue</a>), whatever the result.
@@ -341,7 +360,7 @@ make eval</pre>
     <tr><td>Trditve drugih avtorjev kot Gravit, z njihovim soglasjem</td><td><span class="tag t-bad">NO</span> none yet</td></tr>
     <tr><td>Vsaj eno neodvisno potrdilo</td><td><span class="tag t-ok">YES</span> A-004, Iman Schrock (<a href="https://emiliaprotocol.ai/">EMILIA Protocol</a>), published 21 Oct 2026; A-005, five receipts of 13 to 15 Dec 2026</td></tr>
     <tr><td>Lasten javni repozitorij za trditve in potrdila</td><td><span class="tag t-ok">YES</span> <a href="https://github.com/agoranet-work/claims">agoranet-work/claims</a>, administered by an account not connected to Gravit</td></tr>
-    <tr><td>Vsako trditev je mogoče znova izračunati z enim javnim ukazom</td><td><span class="tag t-ok">YES</span> all five: A-001 to A-003 by <code>make eval</code>, A-004 and A-005 by the command in their entry</td></tr>
+    <tr><td>Vsako trditev je mogoče znova izračunati z enim javnim ukazom</td><td><span class="tag t-ok">YES</span> all six: A-001 to A-003 by <code>make eval</code>, A-004 to A-006 by the command in their entry</td></tr>
     <tr><td>Neuspehi in popravki objavljeni</td><td><span class="tag t-ok">YES</span> see above</td></tr>
   </table></div>
 </section>
