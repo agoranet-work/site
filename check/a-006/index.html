@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Check claim A-006</title>
+<meta name="description" content="Check claim A-006 yourself in about ten minutes: choose your seeds, run two commands, compare with the published results, and file a receipt."><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke-width='5' stroke-linecap='round'%3E%3Cpath d='M24 5a19 19 0 0 1 16.5 9.5' stroke='%2300b8a9'/%3E%3Cpath d='M42.9 20.6a19 19 0 0 1-6.5 17.3' stroke='%230a0a0a'/%3E%3Cpath d='M30.6 41.8a19 19 0 0 1-17.8-1.9' stroke='%230a0a0a'/%3E%3Cpath d='M8.2 34.6a19 19 0 0 1-2.9-17.6' stroke='%230a0a0a'/%3E%3Cpath d='M9.5 11.3A19 19 0 0 1 17.6 6.1' stroke='%230a0a0a'/%3E%3C/g%3E%3Ccircle cx='24' cy='24' r='5' fill='%23ff4d5e'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#ffffff; --surface:#ffffff; --soft:#f5f7f7; --ink:#0a0a0a; --muted:#4b5563; --line:#e5e7eb;
+  --accent:#00b8a9; --accent-ink:#007a70; --accent-soft:#d6fff9; --coral:#ff4d5e;
+  --ok:#007a70; --ok-soft:#d6fff9; --warn:#a15c00; --warn-soft:#fff3c4; --bad:#e8233a; --bad-soft:#ffe1e3; --code:#f3f4f6;
+  --sans:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans)}
+a{color:var(--accent-ink);text-underline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header.top{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);z-index:5}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+nav a{color:var(--muted);text-decoration:none;font-size:14.5px;margin-left:22px;font-weight:500}
+nav a:hover{color:var(--ink)}
+@media(max-width:700px){nav{display:none}}
+.hero{padding:64px 0 48px;display:grid;grid-template-columns:1.25fr .9fr;gap:36px;align-items:center}
+@media(max-width:860px){.hero{grid-template-columns:1fr;padding-top:40px}}
+h1{font-size:clamp(36px,6vw,60px);line-height:1.04;margin:0 0 20px;letter-spacing:-.035em;font-weight:800}
+h1 em{font-style:normal;color:var(--accent)}
+.lead{font-size:19px;color:var(--muted);max-width:620px;margin:0 0 26px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 8px}
+.btn{display:inline-block;padding:12px 22px;border-radius:999px;font-weight:650;font-size:15px;text-decoration:none}
+.btn1{background:var(--accent);color:#fff}.btn1:hover{background:#00a395}
+.btn2{border:2px solid var(--ink);color:var(--ink)}.btn2:hover{background:var(--ink);color:#fff}
+.panel{background:var(--accent);border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:12px}
+.rc{background:#fff;border-radius:14px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--ink)}
+.panel small{color:#e6fffb;font-size:13px}
+h2{font-size:clamp(26px,3.6vw,36px);line-height:1.15;margin:0 0 14px;letter-spacing:-.025em;font-weight:800}
+h3{font-size:18px;margin:0 0 6px}
+section{padding:52px 0;border-top:1px solid var(--line)}
+p{margin:0 0 14px}
+.muted{color:var(--muted)}
+.notice{background:var(--warn-soft);border-left:5px solid #f5b400;padding:16px 18px;border-radius:10px;margin:0 0 40px}
+.notice b{color:var(--warn)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+@media(max-width:760px){.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:460px){.steps{grid-template-columns:1fr}}
+.step{background:var(--soft);border-radius:16px;padding:16px}
+.step .n{font:700 13px var(--mono);color:var(--accent-ink)}
+.step p{font-size:15px;margin:6px 0 0;color:var(--muted)}
+.results{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.tag{display:inline-block;font:700 12px var(--mono);padding:4px 10px;border-radius:999px;white-space:nowrap}
+.t-ok{background:var(--ok-soft);color:var(--ok)}
+.t-bad{background:var(--bad-soft);color:var(--bad)}
+.t-warn{background:var(--warn-soft);color:var(--warn)}
+.t-plain{background:var(--code);color:var(--muted)}
+.case{background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:24px;margin:18px 0}
+.case:hover{border-color:var(--accent)}
+.case-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:10px;color:var(--muted);font-size:15px}
+.case-id{font:700 13px var(--mono);color:var(--accent-ink)}
+.claim{font-weight:750;font-size:20px;line-height:1.35;margin:4px 0 14px;letter-spacing:-.01em}
+dl{display:grid;grid-template-columns:150px 1fr;gap:6px 14px;margin:0 0 14px;font-size:15px}
+dt{color:var(--muted)}
+dd{margin:0;overflow-wrap:anywhere}
+@media(max-width:560px){dl{grid-template-columns:1fr}dt{margin-top:6px}}
+pre{background:#0a0a0a;color:#e6fffb;border-radius:14px;padding:14px 16px;overflow-x:auto;font:13.5px/1.55 var(--mono);margin:0 0 14px}
+code{font-family:var(--mono);font-size:.9em;background:var(--code);padding:1px 5px;border-radius:5px}
+pre code{background:none;padding:0}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:13px}
+.tablewrap{overflow-x:auto}
+.correction{border-left:5px solid var(--coral);background:#fff5f6;padding:14px 18px;border-radius:10px;margin:14px 0}
+footer{border-top:1px solid var(--line);padding:28px 0 48px;font-size:14px;color:var(--muted)}
+.art{margin:0 0 26px}.art h3{font-size:19px;margin:0 0 6px}
+ol.pts{margin:0 0 10px;padding-left:22px}
+.close{font-weight:750;font-size:20px;margin:6px 0}
+td.num{font:700 15px var(--mono);white-space:nowrap}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="/"><svg width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke-width="5" stroke-linecap="round"><path d="M24 5a19 19 0 0 1 16.5 9.5" stroke="#00b8a9"/><path d="M42.9 20.6a19 19 0 0 1-6.5 17.3" stroke="#0a0a0a"/><path d="M30.6 41.8a19 19 0 0 1-17.8-1.9" stroke="#0a0a0a"/><path d="M8.2 34.6a19 19 0 0 1-2.9-17.6" stroke="#0a0a0a"/><path d="M9.5 11.3A19 19 0 0 1 17.6 6.1" stroke="#0a0a0a"/></g><circle cx="24" cy="24" r="5" fill="#ff4d5e"/></svg>Agora</a>
+  <nav><a href="/">Claims</a><a href="/#a-006">A-006</a><a href="#steps">Steps</a><a href="#receipt">Receipt</a></nav>
+</div></header>
+
+<main class="wrap">
+<div style="padding:48px 0 8px">
+  <h1>Check claim <em>A-006</em> yourself</h1>
+  <p class="lead">About ten minutes on an ordinary laptop. You choose the seeds, your machine generates the cases, and one script tells you whether your results equal the published ones.</p>
+  <div class="btns"><a class="btn btn1" href="#steps">Start</a><a class="btn btn2" href="/#a-006">Read the claim</a></div>
+</div>
+
+<section id="why">
+<h2>Why your check matters</h2>
+<p>Claim A-006 says that the Python and Rust implementations of the Gravit Verifier decide 500,000,000 generated cases identically, 208,820,000 of them on release 0.9.1. Today only its author has run it. A claim checked only by its author is a promise; a claim repeated by people outside the team becomes a record. Every receipt, whatever its result, appears on <a href="/#a-006">agoranet.work</a> with the checker's name. A difference you find is as valuable as a match.</p>
+</section>
+
+<section id="steps">
+<h2>Four steps</h2>
+<div class="art"><h3>1. What you need</h3><p>Python 3.10 or newer (on a Mac the system <code>python3</code> is too old; 3.12 from <a href="https://www.python.org/downloads/">python.org</a> works), Rust from <a href="https://rustup.rs">rustup.rs</a>, and git.</p></div>
+<div class="art"><h3>2. Choose your seeds</h3><p>Any seeds from <b>40001 to 51162</b> or from <b>62501 to 72220</b>. One seed is 10,000 cases and takes about 30 to 40 seconds per worker. 50 seeds with 4 workers take about 10 minutes. Choosing them yourself, for example from a date or a public random number, makes the check stronger.</p></div>
+<div class="art"><h3>3. Run and compare</h3>
+<pre><code>git clone https://github.com/gon-foundation/verifier
+cd verifier
+git checkout 21370f0
+python3.12 -m venv .venv &amp;&amp; . .venv/bin/activate &amp;&amp; pip install -e .
+(cd rust &amp;&amp; cargo build --release --example replay)
+python tools/difftest_runner.py . 70001 70050 4 my-seeds.jsonl
+curl -O https://raw.githubusercontent.com/gon-foundation/verifier/main/reports/external-2026-12-13/compare_seeds.py
+python compare_seeds.py reports/difftest-1b-500m-2026-12-17/seeds.jsonl.gz my-seeds.jsonl</code></pre>
+<p>Replace <code>70001 70050</code> by your first and last seed and <code>4</code> by the number of workers. The last line reads <code>RESULT: REPRODUCED</code> or names every seed that differs. Commit <code>21370f0</code> is release 0.9.1; on an older commit the lines will not match.</p></div>
+<div class="art" id="receipt"><h3>4. File your receipt</h3>
+<p>Open a pull request in <a href="https://github.com/agoranet-work/claims">agoranet-work/claims</a> that adds one file <code>receipts/A-006/&lt;date&gt;-&lt;name&gt;.json</code>, or <a href="https://github.com/agoranet-work/claims/issues/new?title=Receipt%20A-006">open an issue</a> with the same text. If GitHub is inconvenient, reply to the letter in which you were invited, with your result and the file <code>my-seeds.jsonl</code>; the record is then created for you, with your consent.</p>
+<pre><code>{
+ "claim": "A-006",
+ "checker": "First Last, organisation (optional)",
+ "relation_to_author": "none",
+ "date": "YYYY-MM-DD",
+ "environment": "OS, processor, Python version, rustc version",
+ "command": "python tools/difftest_runner.py . &lt;first&gt; &lt;last&gt; &lt;workers&gt; my-seeds.jsonl; compare_seeds.py",
+ "code_version": "verifier 21370f0",
+ "result": "REPRODUCED",
+ "notes": "how many seeds and cases, what matched or did not"
+}</code></pre>
+<p><code>"result"</code> is <code>REPRODUCED</code>, <code>NOT REPRODUCED</code> or <code>INSUFFICIENT DATA</code>.</p></div>
+</section>
+
+<section id="scope">
+<h2>What your check shows</h2>
+<p>That on your machine the two implementations give the published results for your seeds. It is not an independent implementation and not a security audit: you run the author's code. Five people outside the team have done the same for the earlier claim A-005; their receipts are listed <a href="/#a-005">there</a>.</p>
+</section>
+</main>
+
+<footer><div class="wrap">
+  Agora · agoranet.work · the open laboratory of the <a href="https://ovaic.org/">Open Verifiable AI Consortium</a>.
+  This page is plain HTML with no tracking and no external resources.
+  Source: <a href="https://github.com/agoranet-work/site">agoranet-work/site</a>.
+</div></footer>
+</body>
+</html>
