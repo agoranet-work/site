@@ -131,6 +131,16 @@ python compare_seeds.py reports/difftest-1b-500m-2026-12-17/seeds.jsonl.gz my-se
 <h2>What your check shows</h2>
 <p>That on your machine the two implementations give the published results for your seeds. It is not an independent implementation and not a security audit: you run the author's code. Five people outside the team have done the same for the earlier claim A-005; their receipts are listed <a href="/#a-005">there</a>.</p>
 </section>
+
+<section id="stronger">
+<h2>A stronger check: without the author's script</h2>
+<p>The four steps above repeat the author's scenario with the author's script. Two further ways are just as welcome, and they show more:</p>
+<ul>
+<li><b>The author's scenario, your own code.</b> Take the published cases and decide them with an implementation or a comparison you wrote yourself. This shows that the result does not depend on the author's code.</li>
+<li><b>Your scenario, your tool.</b> Choose or generate the cases yourself, decide how results are compared, and fix your choices before you look at the published numbers. This is the strongest check, because nothing in it comes from the author.</li>
+</ul>
+<p>File the receipt in the same way and describe your method in it. Every receipt appears with the checker's name and method, whether it confirms the claim or contradicts it.</p>
+</section>
 </main>
 
 <footer><div class="wrap">
