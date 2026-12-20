@@ -122,6 +122,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 48px;font-size:14px;color
   <h2>Вести</h2>
   <p class="muted"><i>Тврдње, потврде, вести и исправке записују се на енглеском, језику на којем се подносе.</i></p>
   <ul class="news">
+    <li><b>20 Dec 2026.</b> Claim A-008 added: the same four implementations decide 2,000,000 generated cases on the edge cases of key compromise identically, with a revoked signing key and with a forged event withdrawn by the Trust Root. Author only so far; outside checkers are welcome to repeat any of its seeds.</li>
     <li><b>20 Dec 2026.</b> Claim A-007 added: four implementations of the Gravit Verifier, in Python, Rust, Go and TypeScript, decide 11,000,000 generated cases on the suspension, revocation and resumption of agent mandates identically. Author only so far; outside checkers are welcome to repeat any of its seeds.</li>
     <li><b>17 Dec 2026.</b> Claim A-006 added: on release 0.9.1, 208,820,000 generated cases decided identically by the Python and Rust kernels of the Gravit Verifier, 500,000,000 in total with the earlier runs. Author only so far; outside checkers are welcome to repeat any of its seeds.</li>
     <li><b>15 Dec 2026.</b> A fifth receipt for claim A-005: <a href="https://www.linkedin.com/in/darren-wright233/">Darren Wright</a> (<a href="https://sencor.ai/">Sencor AI</a>) repeated 120 seeds, 30362 to 30481, 1,200,000 cases, at commit 97fedf4 on a hosted runner of GitHub: all 120 seed reports identical to the published ones. The seeds were fixed by a rule recorded in the public Sigstore log before the drand beacon value they depend on existed. He too runs the author's code; he describes the check as a sample of 1.2 percent of the claim.</li>
@@ -322,6 +323,25 @@ make eval</pre>
     </table></div>
   </div>
 
+  <div class="case" id="a-008">
+    <div class="case-head"><div><span class="case-id">A-008</span> · Аутор: Gravit Open Network Foundation · 20 Dec 2026</div><span class="tag t-plain">AUTHOR ONLY</span></div>
+    <p class="claim">Four implementations of the Gravit Verifier, the Python reference, Rust, Go and TypeScript, decide 2,000,000 generated cases on the edge cases of key compromise identically: 1,000,000 with a registry in which the Trust Root withdrew one forged mandate event, and 1,000,000 with a registry in which the signing key v5 is revoked, so that its suspensions and revocations keep counting and its other events are excluded.</p>
+    <dl>
+      <dt>Код</dt><dd><a href="https://github.com/gon-foundation/verifier">verifier</a> at commit <code>630489f</code>, <code>tools/difftest_mandate_runner.py</code></dd>
+      <dt>Команда</dt><dd><code>git checkout 630489f &amp;&amp; pip install -e . &amp;&amp; python tools/difftest_mandate_runner.py . 300101 300110 2 /tmp/ten-seeds.jsonl edge-revoked</code>; any seeds from 300101 to 300200, or 300001 to 300100 with mode <code>edge</code>; needs Rust, Go and Node</dd>
+      <dt>Очекивани излаз</dt><dd>for each seed, the same line as in the published seeds file except timings; <code>tools/difftest_compare.py</code> prints <code>RESULT: REPRODUCED</code></dd>
+      <dt>Reports</dt><dd><a href="https://github.com/gon-foundation/verifier/tree/main/reports/difftest-edge-2026-12-20">reports/difftest-edge-2026-12-20</a> (seeds 300001 to 300200; the withdrawal was applied 12,254 times, the compromise rule 78,839 times)</dd>
+      <dt>Обухват</dt><dd>Agreement shows that the four implementations behave alike, also on malformed and adversarial input. It does not show that the behaviour is what the draft intends (draft-gravit-gevp-20, Mandate State). All four implementations and the case generator come from the same team. Mandate state, the compromise rule and the Trust Root withdrawal are experimental parts of the draft.</dd>
+      <dt>Независне потврде</dt><dd>none yet</dd>
+      <dt>Check it yourself</dt><dd><a href="/check/a-008/">step-by-step guide, about fifteen minutes</a></dd>
+    </dl>
+    <h3>Потврде</h3>
+    <div class="tablewrap"><table>
+      <tr><th>Датум</th><th>Проверивач</th><th>Окружење</th><th>Резултат</th></tr>
+      <tr><td>20 Dec 2026</td><td>author</td><td>Apple M1, 200 seeds, no failed seed</td><td><span class="tag t-ok">REPRODUCED</span></td></tr>
+    </table></div>
+  </div>
+
   <p><b>Check us.</b> If you run the command, add your receipt to
     <a href="https://github.com/agoranet-work/claims">agoranet-work/claims</a> (a pull request, or
     <a href="https://github.com/agoranet-work/claims/issues/new">an issue</a>), whatever the result.
@@ -382,7 +402,7 @@ make eval</pre>
     <tr><td>Тврдње аутора који нису Gravit, уз њихову сагласност</td><td><span class="tag t-bad">NO</span> none yet</td></tr>
     <tr><td>Најмање једна независна потврда</td><td><span class="tag t-ok">YES</span> A-004, Iman Schrock (<a href="https://emiliaprotocol.ai/">EMILIA Protocol</a>), published 21 Oct 2026; A-005, five receipts of 13 to 15 Dec 2026</td></tr>
     <tr><td>Сопствени јавни репозиторијум за тврдње и потврде</td><td><span class="tag t-ok">YES</span> <a href="https://github.com/agoranet-work/claims">agoranet-work/claims</a>, administered by an account not connected to Gravit</td></tr>
-    <tr><td>Свака тврдња се може поново израчунати једном јавном командом</td><td><span class="tag t-ok">YES</span> all seven: A-001 to A-003 by <code>make eval</code>, A-004 to A-007 by the command in their entry</td></tr>
+    <tr><td>Свака тврдња се може поново израчунати једном јавном командом</td><td><span class="tag t-ok">YES</span> all eight: A-001 to A-003 by <code>make eval</code>, A-004 to A-008 by the command in their entry</td></tr>
     <tr><td>Неуспеси и исправке објављени</td><td><span class="tag t-ok">YES</span> see above</td></tr>
   </table></div>
 </section>
