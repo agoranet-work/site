@@ -104,6 +104,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 48px;font-size:14px;color
   <div class="btns"><a class="btn btn1" href="#claims">주장 보기</a><a class="btn btn2" href="https://github.com/agoranet-work/claims">영수증 보내기</a></div>
   </div>
   <div class="panel"><svg width="64" height="64" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke-width="5" stroke-linecap="round"><path d="M24 5a19 19 0 0 1 16.5 9.5" stroke="#ffffff"/><path d="M42.9 20.6a19 19 0 0 1-6.5 17.3" stroke="#0a0a0a"/><path d="M30.6 41.8a19 19 0 0 1-17.8-1.9" stroke="#0a0a0a"/><path d="M8.2 34.6a19 19 0 0 1-2.9-17.6" stroke="#0a0a0a"/><path d="M9.5 11.3A19 19 0 0 1 17.6 6.1" stroke="#0a0a0a"/></g><circle cx="24" cy="24" r="5" fill="#ff4d5e"/></svg>
+    <div class="rc">A-005 · Pavel <span class="tag t-ok">REPRODUCED</span></div>
     <div class="rc">A-005 · D. Wright <span class="tag t-ok">REPRODUCED</span></div>
     <div class="rc">A-005 · L. Kroehl <span class="tag t-ok">REPRODUCED</span></div>
     <div class="rc">A-005 · J. He <span class="tag t-ok">REPRODUCED</span></div>
@@ -113,7 +114,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 48px;font-size:14px;color
     <div class="rc">A-001 · Python 3.9 <span class="tag t-bad">NOT REPRODUCED</span></div>
     <div class="rc">A-004 · signed verdict <span class="tag t-ok">REPRODUCED</span></div>
     <div class="rc">A-001 · Python 3.12 <span class="tag t-ok">REPRODUCED</span></div>
-    <small>최근 영수증. A-005: five receipts from outside the team, 13 to 15 Dec 2026.</small>
+    <small>최근 영수증. A-005: six receipts from outside the team, 13 to 21 Dec 2026.</small>
   </div>
 </div>
   <div class="notice" id="status-short"><b>솔직한 현황.</b> Agora는 2026년 10월 13일 한 사람, Dr. Alex Konviser가 시작했으며, 이 사람은 Gravit Open Network Foundation의 설립자이기도 합니다. 따라서 Agora는 <b>아직 독립적이지 않습니다</b>. 아래의 첫 주장들은 그 재단 자신의 것입니다. 광장을 여는 사람이 그곳에서 가장 먼저 검증받습니다. <a href="#status">독립에 필요한 것.</a></div>
@@ -125,6 +126,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 48px;font-size:14px;color
     <li><b>20 Dec 2026.</b> Claim A-008 added: the same four implementations decide 2,000,000 generated cases on the edge cases of key compromise identically, with a revoked signing key and with a forged event withdrawn by the Trust Root. Author only so far; outside checkers are welcome to repeat any of its seeds.</li>
     <li><b>20 Dec 2026.</b> Claim A-007 added: four implementations of the Gravit Verifier, in Python, Rust, Go and TypeScript, decide 11,000,000 generated cases on the suspension, revocation and resumption of agent mandates identically. Author only so far; outside checkers are welcome to repeat any of its seeds.</li>
     <li><b>17 Dec 2026.</b> Claim A-006 added: on release 0.9.1, 208,820,000 generated cases decided identically by the Python and Rust kernels of the Gravit Verifier, 500,000,000 in total with the earlier runs. Author only so far; outside checkers are welcome to repeat any of its seeds.</li>
+    <li><b>21 Dec 2026.</b> A sixth receipt for claim A-005: Pavel (pvynych) repeated seeds 33872 to 33971, 1,000,000 cases, in Docker on Windows 11 with WSL2, a platform not used before: all 100 seed reports identical to the published ones. He runs the author's code; a cross-check, not a security audit.</li>
     <li><b>15 Dec 2026.</b> A fifth receipt for claim A-005: <a href="https://www.linkedin.com/in/darren-wright233/">Darren Wright</a> (<a href="https://sencor.ai/">Sencor AI</a>) repeated 120 seeds, 30362 to 30481, 1,200,000 cases, at commit 97fedf4 on a hosted runner of GitHub: all 120 seed reports identical to the published ones. The seeds were fixed by a rule recorded in the public Sigstore log before the drand beacon value they depend on existed. He too runs the author's code; he describes the check as a sample of 1.2 percent of the claim.</li>
     <li><b>15 Dec 2026.</b> A fourth receipt for claim A-005: Lars Kroehl (<a href="https://moltrust.ch/">MolTrust</a>) repeated seeds 36391 to 36490, 1,000,000 cases, at commit f820543 in a sandbox without network: all 100 seed reports identical to the published ones. He also ran the same seeds on release 0.9.1: Python and Rust again identical, but the counts differ from the published lines, as expected after the fix of advisory GHSA-8m5r-qjj5-7697. He too runs the author's code.</li>
     <li><b>14 Dec 2026.</b> A third receipt for claim A-005: James He repeated seeds 31000 to 31099, 1,000,000 cases, on his own machine: all 100 seed reports identical to the published ones. He too runs the author's code.</li>
@@ -263,7 +265,7 @@ make eval</pre>
   </div>
 
   <div class="case" id="a-005">
-    <div class="case-head"><div><span class="case-id">A-005</span> · 작성자: Gravit Open Network Foundation · 10 Dec 2026</div><span class="tag t-ok">INDEPENDENTLY REPRODUCED (5)</span></div>
+    <div class="case-head"><div><span class="case-id">A-005</span> · 작성자: Gravit Open Network Foundation · 10 Dec 2026</div><span class="tag t-ok">INDEPENDENTLY REPRODUCED (6)</span></div>
     <p class="claim">On 100,000,000 generated cases (seeds 30001 to 40000, 10,000 cases each), the Python reference kernel and the Rust port of the Gravit Verifier produce identical DecisionRecords, decision identifier included. Together with the runs of 6 to 7 and 9 to 10 November 2026, 300,000,000 cases have been decided identically.</p>
     <dl>
       <dt>코드</dt><dd><a href="https://github.com/gon-foundation/verifier">verifier</a> at commit <code>f820543</code> (after v0.9.0), <code>tools/difftest_runner.py</code></dd>
@@ -271,11 +273,12 @@ make eval</pre>
       <dt>예상 출력</dt><dd>for each seed, the same counts, <code>by_class</code> and <code>weights</code> as its line in <code>seeds.jsonl.gz</code>; timings differ</dd>
       <dt>보고서</dt><dd><a href="https://github.com/gon-foundation/verifier/tree/main/reports/difftest-ext-2026-12-10">reports/difftest-ext-2026-12-10</a></dd>
       <dt>범위</dt><dd>Agreement shows that the two implementations behave alike, also on malformed and adversarial input. It does not show that the behaviour is what the drafts intend. Both implementations come from the same team.</dd>
-      <dt>독립 영수증</dt><dd>5: <a href="https://www.linkedin.com/in/vladislav-lenskii/">Vladislav Lenskii</a>, no relation; Konrad Gruszka, no relation; James He, no relation; Lars Kroehl, no relation; <a href="https://www.linkedin.com/in/darren-wright233/">Darren Wright</a>, no relation</dd>
+      <dt>독립 영수증</dt><dd>6: Pavel (pvynych), no relation; <a href="https://www.linkedin.com/in/vladislav-lenskii/">Vladislav Lenskii</a>, no relation; Konrad Gruszka, no relation; James He, no relation; Lars Kroehl, no relation; <a href="https://www.linkedin.com/in/darren-wright233/">Darren Wright</a>, no relation</dd>
     </dl>
     <h3>영수증</h3>
     <div class="tablewrap"><table>
       <tr><th>날짜</th><th>검증자</th><th>환경</th><th>결과</th></tr>
+      <tr><td>21 Dec 2026</td><td>Pavel (<a href="https://github.com/pvynych">pvynych</a>)</td><td>Docker on Windows 11 (WSL2), Debian 12, Python 3.11, rustc 1.100: seeds 33872 to 33971, 1,000,000 cases identical to the published lines. <a href="https://github.com/agoranet-work/claims/blob/main/receipts/A-005/2026-12-21-pavel.json">Receipt</a></td><td><span class="tag t-ok">REPRODUCED</span></td></tr>
       <tr><td>15 Dec 2026</td><td><a href="https://www.linkedin.com/in/darren-wright233/">Darren Wright</a>, <a href="https://sencor.ai/">Sencor AI</a></td><td>GitHub hosted runner, Ubuntu 24.04, Python 3.12, rustc 1.100: seeds 30362 to 30481 at 97fedf4, chosen by a rule in the Sigstore log before the drand value existed; 1,200,000 cases identical to the published lines. <a href="https://github.com/agoranet-work/claims/blob/main/receipts/A-005/2026-12-15-darren-wright.json">Receipt</a></td><td><span class="tag t-ok">REPRODUCED</span></td></tr>
       <tr><td>15 Dec 2026</td><td>Lars Kroehl, <a href="https://moltrust.ch/">MolTrust</a></td><td>Apple M4, macOS 27.2, Python 3.12, rustc 1.100, sandbox, offline: seeds 36391 to 36490 at f820543, 1,000,000 cases identical to the published lines. On 0.9.1 the same seeds do not match the published lines, as expected after the fix. <a href="https://github.com/agoranet-work/claims/blob/main/receipts/A-005/2026-12-15-lars-kroehl.json">Receipt</a></td><td><span class="tag t-ok">REPRODUCED</span></td></tr>
       <tr><td>14 Dec 2026</td><td>James He</td><td>Debian 13, Python 3.12, rustc 1.100: seeds 31000 to 31099, 1,000,000 cases identical to the published lines. <a href="https://github.com/agoranet-work/claims/blob/main/receipts/A-005/2026-12-14-james-he.json">Receipt</a></td><td><span class="tag t-ok">REPRODUCED</span></td></tr>
@@ -400,7 +403,7 @@ make eval</pre>
     <tr><th>조건</th><th>현재</th></tr>
     <tr><td>Gravit와 관계없는 위원이 최소 두 명인 위원회가 운영</td><td><span class="tag t-bad">NO</span> one founder</td></tr>
     <tr><td>Gravit가 아닌 작성자의 주장, 본인 동의하에</td><td><span class="tag t-bad">NO</span> none yet</td></tr>
-    <tr><td>최소 한 건의 독립 영수증</td><td><span class="tag t-ok">YES</span> A-004, Iman Schrock (<a href="https://emiliaprotocol.ai/">EMILIA Protocol</a>), published 21 Oct 2026; A-005, five receipts of 13 to 15 Dec 2026</td></tr>
+    <tr><td>최소 한 건의 독립 영수증</td><td><span class="tag t-ok">YES</span> A-004, Iman Schrock (<a href="https://emiliaprotocol.ai/">EMILIA Protocol</a>), published 21 Oct 2026; A-005, six receipts of 13 to 21 Dec 2026</td></tr>
     <tr><td>주장과 영수증을 위한 자체 공개 저장소</td><td><span class="tag t-ok">YES</span> <a href="https://github.com/agoranet-work/claims">agoranet-work/claims</a>, administered by an account not connected to Gravit</td></tr>
     <tr><td>모든 주장을 하나의 공개 명령으로 다시 계산 가능</td><td><span class="tag t-ok">YES</span> all eight: A-001 to A-003 by <code>make eval</code>, A-004 to A-008 by the command in their entry</td></tr>
     <tr><td>실패와 정정 공개</td><td><span class="tag t-ok">YES</span> see above</td></tr>
