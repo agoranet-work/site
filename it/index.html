@@ -123,6 +123,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 48px;font-size:14px;color
   <h2>Notizie</h2>
   <p class="muted"><i>Affermazioni, ricevute, notizie e correzioni sono registrate in inglese, la lingua in cui vengono presentate.</i></p>
   <ul class="news">
+    <li><b>22 Dec 2026.</b> Claim A-009 added: the four implementations decide 1,000,000 generated cases on the Artifact Statement of draft-gravit-gevp-21 identically. Before an Artifact may count as evidence, its origin signs a statement that the verifier checks for key, signature, hash, freshness and schema. Author only so far; outside checkers are welcome to repeat any of its seeds.</li>
     <li><b>21 Dec 2026.</b> A sixth receipt for claim A-005: Pavel (pvynych) repeated seeds 33872 to 33971, 1,000,000 cases, in Docker on Windows 11 with WSL2, a platform not used before: all 100 seed reports identical to the published ones. He runs the author's code; a cross-check, not a security audit.</li>
     <li><b>20 Dec 2026.</b> Claim A-008 added: the same four implementations decide 2,000,000 generated cases on the edge cases of key compromise identically, with a revoked signing key and with a forged event withdrawn by the Trust Root. Author only so far; outside checkers are welcome to repeat any of its seeds.</li>
     <li><b>20 Dec 2026.</b> Claim A-007 added: four implementations of the Gravit Verifier, in Python, Rust, Go and TypeScript, decide 11,000,000 generated cases on the suspension, revocation and resumption of agent mandates identically. Author only so far; outside checkers are welcome to repeat any of its seeds.</li>
@@ -345,6 +346,26 @@ make eval</pre>
     </table></div>
   </div>
 
+  <div class="case" id="a-009">
+    <div class="case-head"><div><span class="case-id">A-009</span> · Autore: Gravit Open Network Foundation · 22 Dec 2026</div><span class="tag t-plain">AUTHOR ONLY</span></div>
+    <p class="claim">Four implementations of the Gravit Verifier, the Python reference, Rust, Go and TypeScript, decide 1,000,000 generated cases on the Artifact Statement of draft-gravit-gevp-21 identically: an admissible statement, each of the nine reasons for rejection, and requests without a statement.</p>
+    <dl>
+      <dt>Codice</dt><dd><a href="https://github.com/gon-foundation/verifier">verifier</a> at commit <code>2411817</code>, <code>tools/difftest_artifact_runner.py</code></dd>
+      <dt>Comando</dt><dd><code>git checkout 2411817 &amp;&amp; pip install -e . &amp;&amp; python tools/difftest_artifact_runner.py . 1 10 2 /tmp/ten-seeds.jsonl</code>; any seeds from 1 to 100; needs Rust, Go and Node</dd>
+      <dt>Output atteso</dt><dd>for each seed, the same line as in the published seeds file except timings; <code>tools/difftest_compare.py</code> prints <code>RESULT: REPRODUCED</code></dd>
+      <dt>Reports</dt><dd><a href="https://github.com/gon-foundation/verifier/tree/main/reports/difftest-artifact-2026-12-21">reports/difftest-artifact-2026-12-21</a> (seeds 1 to 100); intended outcomes in the vectors AS-001 to AS-020</dd>
+      <dt>Ambito</dt><dd>Agreement shows that the four implementations behave alike, also on malformed and adversarial input. It does not show that the behaviour is what the draft intends (draft-gravit-gevp-21, Artifact Statement and rule CANON-VAL-002 revision 2.0); the vectors AS-001 to AS-020 state the intended outcomes and are open to review. All four implementations and the case generator come from the same team.</dd>
+      <dt>Ricevute indipendenti</dt><dd>none yet</dd>
+      <dt>Check it yourself</dt><dd><a href="/check/a-009/">step-by-step guide, about fifteen minutes</a></dd>
+    </dl>
+    <h3>Ricevute</h3>
+    <div class="tablewrap"><table>
+      <tr><th>Data</th><th>Verificatore</th><th>Ambiente</th><th>Risultato</th></tr>
+      <tr><td>21 Dec 2026</td><td>author</td><td>Apple M1, 100 seeds at 1328730, no failed seed</td><td><span class="tag t-ok">REPRODUCED</span></td></tr>
+      <tr><td>22 Dec 2026</td><td>author</td><td>Apple M1, seeds 7 and 8 at 2411817</td><td><span class="tag t-ok">REPRODUCED</span></td></tr>
+    </table></div>
+  </div>
+
   <p><b>Check us.</b> If you run the command, add your receipt to
     <a href="https://github.com/agoranet-work/claims">agoranet-work/claims</a> (a pull request, or
     <a href="https://github.com/agoranet-work/claims/issues/new">an issue</a>), whatever the result.
@@ -405,7 +426,7 @@ make eval</pre>
     <tr><td>Affermazioni di autori diversi da Gravit, con il loro consenso</td><td><span class="tag t-bad">NO</span> none yet</td></tr>
     <tr><td>Almeno una ricevuta indipendente</td><td><span class="tag t-ok">YES</span> A-004, Iman Schrock (<a href="https://emiliaprotocol.ai/">EMILIA Protocol</a>), published 21 Oct 2026; A-005, six receipts of 13 to 21 Dec 2026</td></tr>
     <tr><td>Repository pubblico proprio per affermazioni e ricevute</td><td><span class="tag t-ok">YES</span> <a href="https://github.com/agoranet-work/claims">agoranet-work/claims</a>, administered by an account not connected to Gravit</td></tr>
-    <tr><td>Ogni affermazione ricalcolabile con un comando pubblico</td><td><span class="tag t-ok">YES</span> all eight: A-001 to A-003 by <code>make eval</code>, A-004 to A-008 by the command in their entry</td></tr>
+    <tr><td>Ogni affermazione ricalcolabile con un comando pubblico</td><td><span class="tag t-ok">YES</span> all nine: A-001 to A-003 by <code>make eval</code>, A-004 to A-009 by the command in their entry</td></tr>
     <tr><td>Fallimenti e correzioni pubblicati</td><td><span class="tag t-ok">YES</span> see above</td></tr>
   </table></div>
 </section>
