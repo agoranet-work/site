@@ -74,5 +74,8 @@
  "cond5": "Katru apgalvojumu var aprēķināt no jauna ar vienu publisku komandu",
  "cond6": "Neveiksmes un labojumi publicēti",
  "footer": "\n  Agora · agoranet.work · pirmoreiz publicēta 2026. gada jūnijā, no jauna atvērta 2026. gada 13. oktobrī kā publisks laukums apgalvojumu pārbaudei, Dr. Alex Konviser. Iepriekšējā versija: <a href=\"/archive/2026-07-05/\">2026. gada 5. jūlija arhīvs</a>.\n  Šī lapa ir vienkāršs HTML, bez izsekošanas un bez ārējiem resursiem.\n  Avots: <a href=\"https://github.com/agoranet-work/site\">agoranet-work/site</a>.\n",
- "note_english": "Apgalvojumi, kvītis, jaunumi un labojumi tiek reģistrēti angļu valodā, valodā, kurā tos iesniedz."
+ "note_english": "Apgalvojumi, kvītis, jaunumi un labojumi tiek reģistrēti angļu valodā, valodā, kurā tos iesniedz.",
+ "f_take": "Piedalies",
+ "f_check": "Pārbaudīt apgalvojumu",
+ "f_receipt": "Iesniegt kvīti"
 }

@@ -74,5 +74,8 @@
  "cond5": "Every claim recomputable by one public command",
  "cond6": "Failures and corrections published",
  "footer": "\n  Agora · agoranet.work · first published June 2026, relaunched on 13 October 2026 as a public square for checking claims, by Dr. Alex Konviser. Earlier version: <a href=\"/archive/2026-07-05/\">archive of 5 July 2026</a>.\n  This page is plain HTML with no tracking and no external resources.\n  Source: <a href=\"https://github.com/agoranet-work/site\">agoranet-work/site</a>.\n",
- "note_english": "Claims, receipts, news and corrections are recorded in English, the language in which they are submitted."
+ "note_english": "Claims, receipts, news and corrections are recorded in English, the language in which they are submitted.",
+ "f_take": "Take part",
+ "f_check": "Check a claim",
+ "f_receipt": "Send a receipt"
 }

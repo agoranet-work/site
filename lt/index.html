@@ -85,6 +85,12 @@ th{font-weight:600;color:var(--muted);font-size:13px}
 .correction{border-left:5px solid var(--coral);background:#fff5f6;padding:14px 18px;border-radius:10px;margin:14px 0}
 footer{border-top:1px solid var(--line);padding:28px 0 48px;font-size:14px;color:var(--muted)}
 .news{list-style:none;padding:0;margin:0}.news li{padding:10px 0;border-bottom:1px solid #e5e5e5}
+.fcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-bottom:20px}
+.fcols h4{margin:0 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink)}
+.fcols a{display:block;color:var(--muted);text-decoration:none;padding:3px 0}
+.fcols a:hover{color:var(--ink)}
+.fbase{border-top:1px solid var(--line);padding-top:14px}
+@media(max-width:640px){.fcols{grid-template-columns:1fr 1fr}}
 </style>
 <link rel="alternate" type="application/rss+xml" title="Agora" href="/feed.xml">
 </head>
@@ -454,11 +460,11 @@ make eval</pre>
 
 </main>
 
-<footer><div class="wrap">
+<footer><div class="wrap"><div class="fcols"><div><h4>Agora</h4><a href="#claims">Teiginiai</a><a href="#how">Kaip tai veikia</a><a href="#news">Naujienos</a><a href="/declaration/">Deklaracija</a><a href="#status">Būsena</a><a href="/feed.xml">RSS</a></div><div><h4>Prisijunkite</h4><a href="https://github.com/agoranet-work/docs/blob/main/how-to-check.md">Patikrinti teiginį</a><a href="https://github.com/agoranet-work/claims/issues/new">Pateikti kvitą</a><a href="#corrections">Pataisymai</a><a href="#funding">Finansavimas</a></div><div><h4>GitHub</h4><a href="https://github.com/agoranet-work">agoranet-work</a><a href="https://github.com/agoranet-work/claims">claims</a><a href="https://github.com/agoranet-work/docs">docs</a><a href="https://github.com/agoranet-work/sdk">sdk</a><a href="https://github.com/agoranet-work/research">research</a><a href="https://github.com/agoranet-work/site">site</a></div></div><div class="fbase">
   Agora · agoranet.work · pirmą kartą paskelbta 2026 m. birželį, iš naujo paleista 2026 m. spalio 13 d. kaip vieša aikštė teiginiams tikrinti, Dr. Alex Konviser. Ankstesnė versija: <a href="/archive/2026-07-05/">2026 m. liepos 5 d. archyvas</a>.
   Šis puslapis yra paprastas HTML, be sekimo ir be išorinių išteklių.
   Šaltinis: <a href="https://github.com/agoranet-work/site">agoranet-work/site</a>.
-</div></footer>
+</div></div></footer>
 
 </body>
 </html>

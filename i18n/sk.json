@@ -74,5 +74,8 @@
  "cond5": "Každé tvrdenie možno znovu vypočítať jedným verejným príkazom",
  "cond6": "Zlyhania a opravy zverejnené",
  "footer": "\n  Agora · agoranet.work · prvýkrát zverejnená v júni 2026, znovu spustená 13. októbra 2026 ako verejné námestie na overovanie tvrdení, Dr. Alex Konviser. Staršia verzia: <a href=\"/archive/2026-07-05/\">archív z 5. júla 2026</a>.\n  Táto stránka je čisté HTML, bez sledovania a bez externých zdrojov.\n  Zdroj: <a href=\"https://github.com/agoranet-work/site\">agoranet-work/site</a>.\n",
- "note_english": "Tvrdenia, potvrdenia, novinky a opravy sa zaznamenávajú v angličtine, v jazyku, v ktorom sa podávajú."
+ "note_english": "Tvrdenia, potvrdenia, novinky a opravy sa zaznamenávajú v angličtine, v jazyku, v ktorom sa podávajú.",
+ "f_take": "Zapojte sa",
+ "f_check": "Overiť tvrdenie",
+ "f_receipt": "Poslať potvrdenie"
 }

@@ -74,5 +74,8 @@
  "cond5": "Vsako trditev je mogoče znova izračunati z enim javnim ukazom",
  "cond6": "Neuspehi in popravki objavljeni",
  "footer": "\n  Agora · agoranet.work · prvič objavljena junija 2026, znova zagnana 13. oktobra 2026 kot javni trg za preverjanje trditev, Dr. Alex Konviser. Prejšnja različica: <a href=\"/archive/2026-07-05/\">arhiv s 5. julija 2026</a>.\n  Ta stran je preprost HTML, brez sledenja in brez zunanjih virov.\n  Vir: <a href=\"https://github.com/agoranet-work/site\">agoranet-work/site</a>.\n",
- "note_english": "Trditve, potrdila, novice in popravki se beležijo v angleščini, v jeziku, v katerem so oddani."
+ "note_english": "Trditve, potrdila, novice in popravki se beležijo v angleščini, v jeziku, v katerem so oddani.",
+ "f_take": "Sodelujte",
+ "f_check": "Preverite trditev",
+ "f_receipt": "Pošlji potrdilo"
 }

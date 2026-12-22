@@ -74,5 +74,8 @@
  "cond5": "Jede Behauptung mit einem öffentlichen Befehl neu berechenbar",
  "cond6": "Fehlschläge und Korrekturen veröffentlicht",
  "footer": "\n  Agora · agoranet.work · erstmals veröffentlicht im Juni 2026, am 13. Oktober 2026 neu gestartet als öffentlicher Platz zum Prüfen von Behauptungen, von Dr. Alex Konviser. Frühere Fassung: <a href=\"/archive/2026-07-05/\">Archiv vom 5. Juli 2026</a>.\n  Diese Seite ist reines HTML, ohne Tracking und ohne externe Ressourcen.\n  Quelle: <a href=\"https://github.com/agoranet-work/site\">agoranet-work/site</a>.\n",
- "note_english": "Behauptungen, Quittungen, Neuigkeiten und Korrekturen werden auf Englisch geführt, in der Sprache, in der sie eingereicht werden."
+ "note_english": "Behauptungen, Quittungen, Neuigkeiten und Korrekturen werden auf Englisch geführt, in der Sprache, in der sie eingereicht werden.",
+ "f_take": "Mitmachen",
+ "f_check": "Eine Behauptung prüfen",
+ "f_receipt": "Quittung einreichen"
 }

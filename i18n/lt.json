@@ -74,5 +74,8 @@
  "cond5": "Kiekvieną teiginį galima perskaičiuoti viena viešąja komanda",
  "cond6": "Nesėkmės ir pataisymai paskelbti",
  "footer": "\n  Agora · agoranet.work · pirmą kartą paskelbta 2026 m. birželį, iš naujo paleista 2026 m. spalio 13 d. kaip vieša aikštė teiginiams tikrinti, Dr. Alex Konviser. Ankstesnė versija: <a href=\"/archive/2026-07-05/\">2026 m. liepos 5 d. archyvas</a>.\n  Šis puslapis yra paprastas HTML, be sekimo ir be išorinių išteklių.\n  Šaltinis: <a href=\"https://github.com/agoranet-work/site\">agoranet-work/site</a>.\n",
- "note_english": "Teiginiai, kvitai, naujienos ir pataisymai registruojami anglų kalba, ta kalba, kuria jie pateikiami."
+ "note_english": "Teiginiai, kvitai, naujienos ir pataisymai registruojami anglų kalba, ta kalba, kuria jie pateikiami.",
+ "f_take": "Prisijunkite",
+ "f_check": "Patikrinti teiginį",
+ "f_receipt": "Pateikti kvitą"
 }

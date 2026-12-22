@@ -69,7 +69,10 @@ CTX = {
     "corr_intro": '<p class="muted">{}</p>',
     "funding_p": "<p>{}</p>",
     "status_p": "<p>{}</p>",
-    "footer": '<footer><div class="wrap">{}</div></footer>',
+    "footer": '<div class="fbase">{}</div>',
+    "f_take": '<h4>{}</h4>',
+    "f_check": '<a href="https://github.com/agoranet-work/docs/blob/main/how-to-check.md">{}</a>',
+    "f_receipt": '<a href="https://github.com/agoranet-work/claims/issues/new">{}</a>',
 }
 for k in ("step1", "step2", "step3", "step4"):
     CTX[k + "_n"] = '<span class="n">{}</span>'

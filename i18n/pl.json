@@ -74,5 +74,8 @@
  "cond5": "Każde twierdzenie można ponownie obliczyć jednym publicznym poleceniem",
  "cond6": "Porażki i sprostowania opublikowane",
  "footer": "\n  Agora · agoranet.work · po raz pierwszy opublikowana w czerwcu 2026, uruchomiona ponownie 13 października 2026 jako plac publiczny do sprawdzania twierdzeń, przez Dr. Alex Konviser. Wcześniejsza wersja: <a href=\"/archive/2026-07-05/\">archiwum z 5 lipca 2026</a>.\n  Ta strona to zwykły HTML, bez śledzenia i bez zasobów zewnętrznych.\n  Źródło: <a href=\"https://github.com/agoranet-work/site\">agoranet-work/site</a>.\n",
- "note_english": "Twierdzenia, pokwitowania, aktualności i sprostowania są zapisywane po angielsku, w języku, w którym są zgłaszane."
+ "note_english": "Twierdzenia, pokwitowania, aktualności i sprostowania są zapisywane po angielsku, w języku, w którym są zgłaszane.",
+ "f_take": "Weź udział",
+ "f_check": "Sprawdź twierdzenie",
+ "f_receipt": "Wyślij pokwitowanie"
 }
