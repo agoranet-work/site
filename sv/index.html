@@ -123,6 +123,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 48px;font-size:14px;color
   <h2>Nyheter</h2>
   <p class="muted"><i>Påståenden, kvitton, nyheter och rättelser registreras på engelska, det språk de lämnas in på.</i></p>
   <ul class="news">
+    <li><b>22 Dec 2026.</b> Claim A-010 added: the 136 original positive effects of the Reproducibility Project: Cancer Biology, each with its replications, decided under a preclinical evidence profile that asks for at least two independent sources. 36 reach Verified Fact; a direct count gives 40, and the report explains the difference. A test of the method on open data, not a judgement of the biology. Author only so far; one Python command repeats it.</li>
     <li><b>22 Dec 2026.</b> Claim A-009 added: the four implementations decide 1,000,000 generated cases on the Artifact Statement of draft-gravit-gevp-21 identically. Before an Artifact may count as evidence, its origin signs a statement that the verifier checks for key, signature, hash, freshness and schema. Author only so far; outside checkers are welcome to repeat any of its seeds.</li>
     <li><b>21 Dec 2026.</b> A sixth receipt for claim A-005: Pavel (pvynych) repeated seeds 33872 to 33971, 1,000,000 cases, in Docker on Windows 11 with WSL2, a platform not used before: all 100 seed reports identical to the published ones. He runs the author's code; a cross-check, not a security audit.</li>
     <li><b>20 Dec 2026.</b> Claim A-008 added: the same four implementations decide 2,000,000 generated cases on the edge cases of key compromise identically, with a revoked signing key and with a forged event withdrawn by the Trust Root. Author only so far; outside checkers are welcome to repeat any of its seeds.</li>
@@ -366,6 +367,26 @@ make eval</pre>
     </table></div>
   </div>
 
+  <div class="case" id="a-010">
+    <div class="case-head"><div><span class="case-id">A-010</span> · Upphov: Gravit Open Network Foundation · 22 Dec 2026</div><span class="tag t-plain">AUTHOR ONLY</span></div>
+    <p class="claim">Under the evidence profile gevp-profile/bio-preclinical-pilot (at least two independent sources), the Gravit Verifier decides the 136 original positive effects of the Reproducibility Project: Cancer Biology as follows: 36 Verified Fact; 42 not, original not significant; 51 not, no significant replication; 7 not, a replication contradicts.</p>
+    <dl>
+      <dt>Kod</dt><dd><a href="https://github.com/gon-foundation/verifier">verifier</a> at commit <code>ba0eb1e</code>, <code>tools/bio_pilot_rpcb.py</code></dd>
+      <dt>Kommando</dt><dd><code>git checkout ba0eb1e &amp;&amp; pip install -e . &amp;&amp; python tools/bio_pilot_rpcb.py reports/bio-pilot-rpcb-2026-12-22/data/effect-level.csv /tmp/a010</code>; needs Python 3.10 or newer only</dd>
+      <dt>Förväntad utdata</dt><dd>the four counts above and <code>decisions_sha256</code> <code>7c35cd11d5f7b9612d024853a9df656b5fd0414c0d453973cdcedc1c07ec9a86</code></dd>
+      <dt>Data</dt><dd>RP:CB effect level data, Center for Open Science, <a href="https://osf.io/e5nvr/">OSF e5nvr</a>, CC BY 4.0; a copy with its sha256 is in the report</dd>
+      <dt>Reports</dt><dd><a href="https://github.com/gon-foundation/verifier/tree/main/reports/bio-pilot-rpcb-2026-12-22">reports/bio-pilot-rpcb-2026-12-22</a>; profile members in <a href="https://github.com/gon-foundation/verifier/blob/main/docs/bio-profile.md">docs/bio-profile.md</a></dd>
+      <dt>Omfattning</dt><dd>A test of the method on real replication data, not a judgement of the biology or of the original authors: the verdict of each study comes from RP:CB's own data. The mapping was fixed in the script before any outcome was computed and uses simple criteria (p &lt; 0.05 for the original study, RP:CB's classification of each replication). Records are signed with test keys that stand in for the two labs. A direct count gives 40, not 36: in 4 effects the replication team has both a significant and a null result, and the protocol counts a source by its weakest record. The report treats this as an open question. The profile members are experimental.</dd>
+      <dt>Oberoende kvitton</dt><dd>none yet</dd>
+      <dt>Check it yourself</dt><dd><a href="/check/a-010/">step-by-step guide, about five minutes</a></dd>
+    </dl>
+    <h3>Kvitton</h3>
+    <div class="tablewrap"><table>
+      <tr><th>Datum</th><th>Granskare</th><th>Miljö</th><th>Resultat</th></tr>
+      <tr><td>22 Dec 2026</td><td>author</td><td>Apple M1, at ba0eb1e, same decisions_sha256</td><td><span class="tag t-ok">REPRODUCED</span></td></tr>
+    </table></div>
+  </div>
+
   <p><b>Check us.</b> If you run the command, add your receipt to
     <a href="https://github.com/agoranet-work/claims">agoranet-work/claims</a> (a pull request, or
     <a href="https://github.com/agoranet-work/claims/issues/new">an issue</a>), whatever the result.
@@ -426,7 +447,7 @@ make eval</pre>
     <tr><td>Påståenden från andra upphov än Gravit, med deras samtycke</td><td><span class="tag t-bad">NO</span> none yet</td></tr>
     <tr><td>Minst ett oberoende kvitto</td><td><span class="tag t-ok">YES</span> A-004, Iman Schrock (<a href="https://emiliaprotocol.ai/">EMILIA Protocol</a>), published 21 Oct 2026; A-005, six receipts of 13 to 21 Dec 2026</td></tr>
     <tr><td>Eget offentligt arkiv för påståenden och kvitton</td><td><span class="tag t-ok">YES</span> <a href="https://github.com/agoranet-work/claims">agoranet-work/claims</a>, administered by an account not connected to Gravit</td></tr>
-    <tr><td>Varje påstående kan räknas om med ett offentligt kommando</td><td><span class="tag t-ok">YES</span> all nine: A-001 to A-003 by <code>make eval</code>, A-004 to A-009 by the command in their entry</td></tr>
+    <tr><td>Varje påstående kan räknas om med ett offentligt kommando</td><td><span class="tag t-ok">YES</span> all ten: A-001 to A-003 by <code>make eval</code>, A-004 to A-010 by the command in their entry</td></tr>
     <tr><td>Misslyckanden och rättelser publicerade</td><td><span class="tag t-ok">YES</span> see above</td></tr>
   </table></div>
 </section>
