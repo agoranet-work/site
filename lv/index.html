@@ -85,6 +85,12 @@ th{font-weight:600;color:var(--muted);font-size:13px}
 .correction{border-left:5px solid var(--coral);background:#fff5f6;padding:14px 18px;border-radius:10px;margin:14px 0}
 footer{border-top:1px solid var(--line);padding:28px 0 48px;font-size:14px;color:var(--muted)}
 .news{list-style:none;padding:0;margin:0}.news li{padding:10px 0;border-bottom:1px solid #e5e5e5}
+.fcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-bottom:20px}
+.fcols h4{margin:0 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink)}
+.fcols a{display:block;color:var(--muted);text-decoration:none;padding:3px 0}
+.fcols a:hover{color:var(--ink)}
+.fbase{border-top:1px solid var(--line);padding-top:14px}
+@media(max-width:640px){.fcols{grid-template-columns:1fr 1fr}}
 </style>
 <link rel="alternate" type="application/rss+xml" title="Agora" href="/feed.xml">
 </head>
@@ -454,11 +460,11 @@ make eval</pre>
 
 </main>
 
-<footer><div class="wrap">
+<footer><div class="wrap"><div class="fcols"><div><h4>Agora</h4><a href="#claims">Apgalvojumi</a><a href="#how">Kā tas darbojas</a><a href="#news">Jaunumi</a><a href="/declaration/">Deklarācija</a><a href="#status">Statuss</a><a href="/feed.xml">RSS</a></div><div><h4>Piedalies</h4><a href="https://github.com/agoranet-work/docs/blob/main/how-to-check.md">Pārbaudīt apgalvojumu</a><a href="https://github.com/agoranet-work/claims/issues/new">Iesniegt kvīti</a><a href="#corrections">Labojumi</a><a href="#funding">Finansējums</a></div><div><h4>GitHub</h4><a href="https://github.com/agoranet-work">agoranet-work</a><a href="https://github.com/agoranet-work/claims">claims</a><a href="https://github.com/agoranet-work/docs">docs</a><a href="https://github.com/agoranet-work/sdk">sdk</a><a href="https://github.com/agoranet-work/research">research</a><a href="https://github.com/agoranet-work/site">site</a></div></div><div class="fbase">
   Agora · agoranet.work · pirmoreiz publicēta 2026. gada jūnijā, no jauna atvērta 2026. gada 13. oktobrī kā publisks laukums apgalvojumu pārbaudei, Dr. Alex Konviser. Iepriekšējā versija: <a href="/archive/2026-07-05/">2026. gada 5. jūlija arhīvs</a>.
   Šī lapa ir vienkāršs HTML, bez izsekošanas un bez ārējiem resursiem.
   Avots: <a href="https://github.com/agoranet-work/site">agoranet-work/site</a>.
-</div></footer>
+</div></div></footer>
 
 </body>
 </html>

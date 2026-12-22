@@ -74,5 +74,8 @@
  "cond5": "Hver påstand kan regnes ut på nytt med én offentlig kommando",
  "cond6": "Feil og rettelser publisert",
  "footer": "\n  Agora · agoranet.work · først publisert i juni 2026, relansert 13. oktober 2026 som et offentlig torg for å kontrollere påstander, av Dr. Alex Konviser. Tidligere versjon: <a href=\"/archive/2026-07-05/\">arkiv fra 5. juli 2026</a>.\n  Denne siden er ren HTML, uten sporing og uten eksterne ressurser.\n  Kilde: <a href=\"https://github.com/agoranet-work/site\">agoranet-work/site</a>.\n",
- "note_english": "Påstander, kvitteringer, nyheter og rettelser registreres på engelsk, språket de sendes inn på."
+ "note_english": "Påstander, kvitteringer, nyheter og rettelser registreres på engelsk, språket de sendes inn på.",
+ "f_take": "Bli med",
+ "f_check": "Sjekk en påstand",
+ "f_receipt": "Send en kvittering"
 }

@@ -76,6 +76,12 @@ footer{border-top:1px solid var(--line);padding:28px 0 48px;font-size:14px;color
 ol.pts{margin:0 0 10px;padding-left:22px}
 .close{font-weight:750;font-size:20px;margin:6px 0}
 td.num{font:700 15px var(--mono);white-space:nowrap}
+.fcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-bottom:20px}
+.fcols h4{margin:0 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink)}
+.fcols a{display:block;color:var(--muted);text-decoration:none;padding:3px 0}
+.fcols a:hover{color:var(--ink)}
+.fbase{border-top:1px solid var(--line);padding-top:14px}
+@media(max-width:640px){.fcols{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -142,10 +148,10 @@ python tools/difftest_compare.py reports/difftest-edge-2026-12-20/edge-revoked-s
 </section>
 </main>
 
-<footer><div class="wrap">
+<footer><div class="wrap"><div class="fcols"><div><h4>Agora</h4><a href="/#claims">Claims</a><a href="/#how">How it works</a><a href="/#news">News</a><a href="/declaration/">Declaration</a><a href="/#status">Status</a><a href="/feed.xml">RSS</a></div><div><h4>Take part</h4><a href="https://github.com/agoranet-work/docs/blob/main/how-to-check.md">Check a claim</a><a href="https://github.com/agoranet-work/claims/issues/new">Send a receipt</a><a href="/#corrections">Corrections</a><a href="/#funding">Funding</a></div><div><h4>GitHub</h4><a href="https://github.com/agoranet-work">agoranet-work</a><a href="https://github.com/agoranet-work/claims">claims</a><a href="https://github.com/agoranet-work/docs">docs</a><a href="https://github.com/agoranet-work/sdk">sdk</a><a href="https://github.com/agoranet-work/research">research</a><a href="https://github.com/agoranet-work/site">site</a></div></div><div class="fbase">
   Agora · agoranet.work · the open laboratory of the <a href="https://ovaic.org/">Open Verifiable AI Consortium</a>.
   This page is plain HTML with no tracking and no external resources.
   Source: <a href="https://github.com/agoranet-work/site">agoranet-work/site</a>.
-</div></footer>
+</div></div></footer>
 </body>
 </html>

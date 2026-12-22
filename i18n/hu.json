@@ -74,5 +74,8 @@
  "cond5": "Minden állítás újraszámolható egy nyilvános paranccsal",
  "cond6": "Kudarcok és helyesbítések közzétéve",
  "footer": "\n  Agora · agoranet.work · először 2026 júniusában jelent meg, 2026. október 13-án indult újra nyilvános térként állítások ellenőrzésére, Dr. Alex Konviser által. Korábbi változat: <a href=\"/archive/2026-07-05/\">2026. július 5-i archívum</a>.\n  Ez az oldal egyszerű HTML, követés és külső erőforrások nélkül.\n  Forrás: <a href=\"https://github.com/agoranet-work/site\">agoranet-work/site</a>.\n",
- "note_english": "Az állításokat, nyugtákat, híreket és helyesbítéseket angolul rögzítik, azon a nyelven, amelyen beküldik őket."
+ "note_english": "Az állításokat, nyugtákat, híreket és helyesbítéseket angolul rögzítik, azon a nyelven, amelyen beküldik őket.",
+ "f_take": "Részvétel",
+ "f_check": "Állítás ellenőrzése",
+ "f_receipt": "Nyugta beküldése"
 }

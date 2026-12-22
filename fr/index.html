@@ -85,6 +85,12 @@ th{font-weight:600;color:var(--muted);font-size:13px}
 .correction{border-left:5px solid var(--coral);background:#fff5f6;padding:14px 18px;border-radius:10px;margin:14px 0}
 footer{border-top:1px solid var(--line);padding:28px 0 48px;font-size:14px;color:var(--muted)}
 .news{list-style:none;padding:0;margin:0}.news li{padding:10px 0;border-bottom:1px solid #e5e5e5}
+.fcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-bottom:20px}
+.fcols h4{margin:0 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink)}
+.fcols a{display:block;color:var(--muted);text-decoration:none;padding:3px 0}
+.fcols a:hover{color:var(--ink)}
+.fbase{border-top:1px solid var(--line);padding-top:14px}
+@media(max-width:640px){.fcols{grid-template-columns:1fr 1fr}}
 </style>
 <link rel="alternate" type="application/rss+xml" title="Agora" href="/feed.xml">
 </head>
@@ -454,11 +460,11 @@ make eval</pre>
 
 </main>
 
-<footer><div class="wrap">
+<footer><div class="wrap"><div class="fcols"><div><h4>Agora</h4><a href="#claims">Affirmations</a><a href="#how">Fonctionnement</a><a href="#news">Actualités</a><a href="/declaration/">Déclaration</a><a href="#status">Statut</a><a href="/feed.xml">RSS</a></div><div><h4>Participer</h4><a href="https://github.com/agoranet-work/docs/blob/main/how-to-check.md">Vérifier une affirmation</a><a href="https://github.com/agoranet-work/claims/issues/new">Envoyer un reçu</a><a href="#corrections">Corrections</a><a href="#funding">Financement</a></div><div><h4>GitHub</h4><a href="https://github.com/agoranet-work">agoranet-work</a><a href="https://github.com/agoranet-work/claims">claims</a><a href="https://github.com/agoranet-work/docs">docs</a><a href="https://github.com/agoranet-work/sdk">sdk</a><a href="https://github.com/agoranet-work/research">research</a><a href="https://github.com/agoranet-work/site">site</a></div></div><div class="fbase">
   Agora · agoranet.work · publiée pour la première fois en juin 2026, relancée le 13 octobre 2026 comme place publique pour vérifier les affirmations, par Dr. Alex Konviser. Version antérieure : <a href="/archive/2026-07-05/">archive du 5 juillet 2026</a>.
   Cette page est en HTML simple, sans suivi et sans ressources externes.
   Source : <a href="https://github.com/agoranet-work/site">agoranet-work/site</a>.
-</div></footer>
+</div></div></footer>
 
 </body>
 </html>

@@ -74,5 +74,8 @@
  "cond5": "Iga väite saab uuesti arvutada ühe avaliku käsuga",
  "cond6": "Ebaõnnestumised ja parandused avaldatud",
  "footer": "\n  Agora · agoranet.work · esmakordselt avaldatud juunis 2026, taaskäivitatud 13. oktoobril 2026 avaliku väljakuna väidete kontrollimiseks, Dr. Alex Konviser. Varasem versioon: <a href=\"/archive/2026-07-05/\">5. juuli 2026 arhiiv</a>.\n  See leht on lihtne HTML, ilma jälgimise ja väliste ressurssideta.\n  Lähtekood: <a href=\"https://github.com/agoranet-work/site\">agoranet-work/site</a>.\n",
- "note_english": "Väited, kviitungid, uudised ja parandused registreeritakse inglise keeles, selles keeles, milles need esitatakse."
+ "note_english": "Väited, kviitungid, uudised ja parandused registreeritakse inglise keeles, selles keeles, milles need esitatakse.",
+ "f_take": "Osale",
+ "f_check": "Kontrolli väidet",
+ "f_receipt": "Saada kviitung"
 }

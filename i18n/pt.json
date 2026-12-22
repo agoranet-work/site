@@ -74,5 +74,8 @@
  "cond5": "Cada afirmação recalculável por um comando público",
  "cond6": "Falhas e correções publicadas",
  "footer": "\n  Agora · agoranet.work · publicada pela primeira vez em junho de 2026, relançada em 13 de outubro de 2026 como praça pública para verificar afirmações, por Dr. Alex Konviser. Versão anterior: <a href=\"/archive/2026-07-05/\">arquivo de 5 de julho de 2026</a>.\n  Esta página é HTML simples, sem rastreamento e sem recursos externos.\n  Fonte: <a href=\"https://github.com/agoranet-work/site\">agoranet-work/site</a>.\n",
- "note_english": "As afirmações, recibos, notícias e correções são registados em inglês, a língua em que são apresentados."
+ "note_english": "As afirmações, recibos, notícias e correções são registados em inglês, a língua em que são apresentados.",
+ "f_take": "Participar",
+ "f_check": "Verificar uma afirmação",
+ "f_receipt": "Enviar um recibo"
 }

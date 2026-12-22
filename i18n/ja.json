@@ -74,5 +74,8 @@
  "cond5": "すべての主張が一つの公開コマンドで再計算可能",
  "cond6": "失敗と訂正を公開",
  "footer": "\n  Agora · agoranet.work · 2026 年 6 月に初公開、2026 年 10 月 13 日に主張を検証するための公共の広場として Dr. Alex Konviser により再始動。以前の版：<a href=\"/archive/2026-07-05/\">2026 年 7 月 5 日のアーカイブ</a>。\n  このページは追跡も外部リソースもない素の HTML です。\n  ソース：<a href=\"https://github.com/agoranet-work/site\">agoranet-work/site</a>。\n",
- "note_english": "主張、レシート、お知らせ、訂正は、提出に使われる言語である英語で記録されます。"
+ "note_english": "主張、レシート、お知らせ、訂正は、提出に使われる言語である英語で記録されます。",
+ "f_take": "参加する",
+ "f_check": "主張を検証する",
+ "f_receipt": "レシートを送る"
 }

@@ -74,5 +74,8 @@
  "cond5": "Ogni affermazione ricalcolabile con un comando pubblico",
  "cond6": "Fallimenti e correzioni pubblicati",
  "footer": "\n  Agora · agoranet.work · pubblicata per la prima volta nel giugno 2026, rilanciata il 13 ottobre 2026 come piazza pubblica per verificare le affermazioni, da Dr. Alex Konviser. Versione precedente: <a href=\"/archive/2026-07-05/\">archivio del 5 luglio 2026</a>.\n  Questa pagina è in HTML semplice, senza tracciamento e senza risorse esterne.\n  Sorgente: <a href=\"https://github.com/agoranet-work/site\">agoranet-work/site</a>.\n",
- "note_english": "Affermazioni, ricevute, notizie e correzioni sono registrate in inglese, la lingua in cui vengono presentate."
+ "note_english": "Affermazioni, ricevute, notizie e correzioni sono registrate in inglese, la lingua in cui vengono presentate.",
+ "f_take": "Partecipa",
+ "f_check": "Verificare un'affermazione",
+ "f_receipt": "Invia una ricevuta"
 }

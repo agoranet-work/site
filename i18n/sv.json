@@ -74,5 +74,8 @@
  "cond5": "Varje påstående kan räknas om med ett offentligt kommando",
  "cond6": "Misslyckanden och rättelser publicerade",
  "footer": "\n  Agora · agoranet.work · först publicerat i juni 2026, återstartat den 13 oktober 2026 som ett offentligt torg för att granska påståenden, av Dr. Alex Konviser. Tidigare version: <a href=\"/archive/2026-07-05/\">arkiv från 5 juli 2026</a>.\n  Denna sida är ren HTML, utan spårning och utan externa resurser.\n  Källa: <a href=\"https://github.com/agoranet-work/site\">agoranet-work/site</a>.\n",
- "note_english": "Påståenden, kvitton, nyheter och rättelser registreras på engelska, det språk de lämnas in på."
+ "note_english": "Påståenden, kvitton, nyheter och rättelser registreras på engelska, det språk de lämnas in på.",
+ "f_take": "Delta",
+ "f_check": "Pröva ett påstående",
+ "f_receipt": "Skicka ett kvitto"
 }
